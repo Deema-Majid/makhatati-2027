@@ -240,7 +240,47 @@ function samples(){ return [
  {id:"s-v2",sample:true,section:"verbal",text:"ما مرادف كلمة «الجَلَد»؟",options:["الغضب","الصبر","السرعة","الخوف"],answer:1,explain:"الجَلَد: الصبر والقوة على التحمّل."},
  {id:"s-v3",sample:true,section:"verbal",text:"ما عكس كلمة «الإسراف»؟",options:["التبذير","الإنفاق","الاقتصاد","الكرم"],answer:2,explain:"الإسراف تجاوز الحد في الإنفاق، وعكسه الاقتصاد والاعتدال."},
  {id:"s-v4",sample:true,section:"verbal",text:"أكمل: «العلمُ في الصغر كالنقش على …»",options:["الماء","الرمل","الورق","الحجر"],answer:3,explain:"المثل: العلم في الصغر كالنقش على الحجر، أي يثبت ولا يُمحى."},
- {id:"s-v5",sample:true,section:"verbal",text:"ما الكلمة المختلفة عن البقية؟",options:["تفاحة","برتقالة","جزرة","موزة"],answer:2,explain:"الجزرة من الخضار، والبقية فواكه."}
+ {id:"s-v5",sample:true,section:"verbal",text:"ما الكلمة المختلفة عن البقية؟",options:["تفاحة","برتقالة","جزرة","موزة"],answer:2,explain:"الجزرة من الخضار، والبقية فواكه."},
+ {"id": "s-q6", "sample": true, "v": 2, "section": "quant", "text": "كم يساوي [[7 × 8 − 6 ÷ 2]] ؟", "options": ["53", "25", "50", "59"], "answer": 0, "explain": "الضرب والقسمة أولًا: [[56 − 3 = 53]]."},
+ {"id": "s-q7", "sample": true, "v": 2, "section": "quant", "text": "كم يساوي [[(12 − 4) × 3]] ؟", "options": ["24", "0", "36", "20"], "answer": 0, "explain": "القوس أولًا: [[8 × 3 = 24]]."},
+ {"id": "s-q8", "sample": true, "v": 2, "section": "quant", "text": "إذا كان [[3س − 5 = 16]] فما قيمة س؟", "options": ["5", "7", "9", "11"], "answer": 1, "explain": "[[3س = 21]] إذن [[س = 7]]."},
+ {"id": "s-q9", "sample": true, "v": 2, "section": "quant", "text": "مربع مساحته 49 سم²، كم محيطه؟", "options": ["14 سم", "28 سم", "49 سم", "21 سم"], "answer": 1, "explain": "طول الضلع 7، والمحيط [[4 × 7 = 28]]."},
+ {"id": "s-q10", "sample": true, "v": 2, "section": "quant", "text": "مثلث طول قاعدته 10 سم وارتفاعه 6 سم، كم مساحته؟", "options": ["60 سم²", "30 سم²", "16 سم²", "32 سم²"], "answer": 1, "explain": "المساحة = [[½ × 10 × 6 = 30]]."},
+ {"id": "s-q11", "sample": true, "v": 2, "section": "quant", "text": "دائرة نصف قطرها 7 سم، كم محيطها؟ (اعتبر [[π = 22/7]])", "options": ["22 سم", "44 سم", "154 سم", "49 سم"], "answer": 1, "explain": "المحيط = [[2 × 22/7 × 7 = 44]]."},
+ {"id": "s-q12", "sample": true, "v": 2, "section": "quant", "text": "سعر حقيبة 40 ريالًا، وعليها خصم 15%. كم السعر بعد الخصم؟", "options": ["34 ريالًا", "25 ريالًا", "36 ريالًا", "6 ريالات"], "answer": 0, "explain": "الخصم [[40 × 0.15 = 6]]، والسعر [[40 − 6 = 34]]."},
+ {"id": "s-q13", "sample": true, "v": 2, "section": "quant", "text": "النسبة بين عدد الطالبات وعدد الطلاب في نادٍ 3 إلى 2، وعدد الطالبات 18. كم عدد الطلاب؟", "options": ["12", "27", "30", "15"], "answer": 0, "explain": "[[18 ÷ 3 = 6]]، والطلاب [[2 × 6 = 12]]."},
+ {"id": "s-q14", "sample": true, "v": 2, "section": "quant", "text": "ما المتوسط الحسابي للأعداد: 4، 8، 10، 14 ؟", "options": ["9", "8", "10", "36"], "answer": 0, "explain": "المجموع 36، و[[36 ÷ 4 = 9]]."},
+ {"id": "s-q15", "sample": true, "v": 2, "section": "quant", "text": "ما العدد التالي في المتتابعة: 5، 9، 13، 17، … ؟", "options": ["19", "21", "22", "25"], "answer": 1, "explain": "نضيف 4 كل مرة: [[17 + 4 = 21]]."},
+ {"id": "s-q16", "sample": true, "v": 2, "section": "quant", "text": "ما العدد التالي في المتتابعة: 1، 4، 9، 16، … ؟", "options": ["20", "25", "24", "32"], "answer": 1, "explain": "مربعات الأعداد: [[5² = 25]]."},
+ {"id": "s-q17", "sample": true, "v": 2, "section": "quant", "text": "قارن: القيمة الأولى [[2³]] ، والقيمة الثانية [[3²]]", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "المعطيات غير كافية"], "answer": 1, "explain": "[[2³ = 8]] و[[3² = 9]]، فالثانية أكبر."},
+ {"id": "s-q18", "sample": true, "v": 2, "section": "quant", "text": "قارن: القيمة الأولى 50% من 60 ، والقيمة الثانية 60% من 50", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "المعطيات غير كافية"], "answer": 2, "explain": "كلاهما يساوي 30."},
+ {"id": "s-q19", "sample": true, "v": 2, "section": "quant", "text": "س عدد صحيح موجب. قارن: القيمة الأولى س ، والقيمة الثانية [[س²]]", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "المعطيات غير كافية"], "answer": 3, "explain": "إذا [[س = 1]] تتساويان، وإذا [[س = 2]] فالثانية أكبر؛ لذلك المعطيات غير كافية."},
+ {"id": "s-q20", "sample": true, "v": 2, "section": "quant", "text": "سيارة تقطع 240 كم في 3 ساعات. كم تقطع في 5 ساعات بنفس السرعة؟", "options": ["400 كم", "360 كم", "480 كم", "300 كم"], "answer": 0, "explain": "السرعة [[240 ÷ 3 = 80]] كم/ساعة، و[[80 × 5 = 400]]."},
+ {"id": "s-q21", "sample": true, "v": 2, "section": "quant", "text": "كم يساوي [[0.25 + 1/2]] ؟", "options": ["0.75", "0.3", "1.25", "0.5"], "answer": 0, "explain": "[[1/2 = 0.5]] و[[0.25 + 0.5 = 0.75]]."},
+ {"id": "s-q22", "sample": true, "v": 2, "section": "quant", "text": "إذا كان [[س + ص = 10]] و[[س − ص = 4]] فما قيمة س؟", "options": ["3", "6", "7", "14"], "answer": 2, "explain": "بالجمع: [[2س = 14]] إذن [[س = 7]]."},
+ {"id": "s-q23", "sample": true, "v": 2, "section": "quant", "text": "عمر سارة 12 سنة، وعمر أمها ثلاثة أضعاف عمرها. بعد كم سنة يصبح عمر الأم ضعف عمر سارة؟", "options": ["6", "12", "18", "24"], "answer": 1, "explain": "عمر الأم 36. [[36 + ن = 2 × (12 + ن)]] إذن [[ن = 12]]."},
+ {"id": "s-q24", "sample": true, "v": 2, "section": "quant", "text": "زاوية قياسها 35°، كم قياس الزاوية المتتامة لها؟", "options": ["55°", "145°", "65°", "35°"], "answer": 0, "explain": "المتتامتان مجموعهما 90°: [[90 − 35 = 55]]."},
+ {"id": "s-q25", "sample": true, "v": 2, "section": "quant", "text": "كم دقيقة في ساعتين ونصف؟", "options": ["150", "125", "250", "130"], "answer": 0, "explain": "[[2.5 × 60 = 150]]."},
+ {"id": "s-v6", "sample": true, "v": 2, "section": "verbal", "text": "تناظر لفظي — طبيب : مستشفى", "options": ["معلم : مدرسة", "كتاب : قارئ", "طالب : امتحان", "مهندس : خريطة"], "answer": 0, "explain": "مكان عمل الطبيب المستشفى، ومكان عمل المعلم المدرسة."},
+ {"id": "s-v7", "sample": true, "v": 2, "section": "verbal", "text": "تناظر لفظي — ماء : عطش", "options": ["نوم : سرير", "طعام : جوع", "دواء : صيدلية", "ضوء : شمس"], "answer": 1, "explain": "الماء يزيل العطش، والطعام يزيل الجوع."},
+ {"id": "s-v8", "sample": true, "v": 2, "section": "verbal", "text": "تناظر لفظي — قطرة : مطر", "options": ["لبنة : جدار", "بحر : موج", "شجرة : ظل", "نهر : جسر"], "answer": 0, "explain": "علاقة جزء من كل: القطرة جزء من المطر، واللبنة جزء من الجدار."},
+ {"id": "s-v9", "sample": true, "v": 2, "section": "verbal", "text": "تناظر لفظي — كاتب : قلم", "options": ["رسّام : فرشاة", "خبّاز : رغيف", "طالب : مدرسة", "نجّار : خشب"], "answer": 0, "explain": "القلم أداة الكاتب، والفرشاة أداة الرسّام."},
+ {"id": "s-v10", "sample": true, "v": 2, "section": "verbal", "text": "تناظر لفظي — شجاع : جبان", "options": ["كريم : بخيل", "قوي : صلب", "سريع : عدّاء", "ذكي : فطن"], "answer": 0, "explain": "علاقة تضاد، مثل كريم وبخيل."},
+ {"id": "s-v11", "sample": true, "v": 2, "section": "verbal", "text": "أكمل: «من جدَّ …»", "options": ["وجد", "نام", "سافر", "ضحك"], "answer": 0, "explain": "المثل: من جدّ وجد."},
+ {"id": "s-v12", "sample": true, "v": 2, "section": "verbal", "text": "أكمل: «لا تؤجّل عمل اليوم إلى …»", "options": ["الغد", "الليل", "الأسبوع", "الصباح"], "answer": 0, "explain": "المثل: لا تؤجّل عمل اليوم إلى الغد."},
+ {"id": "s-v13", "sample": true, "v": 2, "section": "verbal", "text": "أكمل: «رغم صعوبة الطريق، … الفريق رحلته حتى النهاية»", "options": ["أكمل", "ألغى", "أجّل", "نسي"], "answer": 0, "explain": "«رغم» تدل على أن الفريق استمر مع الصعوبة."},
+ {"id": "s-v14", "sample": true, "v": 2, "section": "verbal", "text": "أكمل: «الوقت كالسيف، إن لم تقطعه …»", "options": ["قطعك", "تركك", "سبقك", "نسيك"], "answer": 0, "explain": "المثل: الوقت كالسيف إن لم تقطعه قطعك."},
+ {"id": "s-v15", "sample": true, "v": 2, "section": "verbal", "text": "الخطأ السياقي — «يُعدّ الماء ضروريًا للحياة، لذلك يجب أن نُسرف في استخدامه»", "options": ["الماء", "ضروريًا", "نُسرف", "استخدامه"], "answer": 2, "explain": "المعنى يتطلب «نقتصد» وليس «نُسرف»."},
+ {"id": "s-v16", "sample": true, "v": 2, "section": "verbal", "text": "الخطأ السياقي — «كان الطالب مجتهدًا، فرسب في جميع المواد»", "options": ["الطالب", "مجتهدًا", "رسب", "المواد"], "answer": 2, "explain": "الاجتهاد يناسبه «نجح» وليس «رسب»."},
+ {"id": "s-v17", "sample": true, "v": 2, "section": "verbal", "text": "الخطأ السياقي — «تشرق الشمس من الغرب كل صباح»", "options": ["تشرق", "الشمس", "الغرب", "صباح"], "answer": 2, "explain": "الشمس تشرق من الشرق."},
+ {"id": "s-v18", "sample": true, "v": 2, "section": "verbal", "text": "ما الكلمة المختلفة عن البقية؟", "options": ["أسد", "نمر", "فهد", "حمامة"], "answer": 3, "explain": "الحمامة طائر، والبقية حيوانات مفترسة."},
+ {"id": "s-v19", "sample": true, "v": 2, "section": "verbal", "text": "ما الكلمة المختلفة عن البقية؟", "options": ["مثلث", "مربع", "دائرة", "مستطيل"], "answer": 2, "explain": "الدائرة ليس لها أضلاع مستقيمة، والبقية مضلعات."},
+ {"id": "s-v20", "sample": true, "v": 2, "section": "verbal", "text": "ما الكلمة المختلفة عن البقية؟", "options": ["الرياض", "جدة", "القاهرة", "الدمام"], "answer": 2, "explain": "القاهرة ليست مدينة سعودية."},
+ {"id": "s-v21", "sample": true, "v": 2, "section": "verbal", "text": "ما مرادف كلمة «الوَجَل»؟", "options": ["الخوف", "الفرح", "الحزن", "الكسل"], "answer": 0, "explain": "الوجل: الخوف."},
+ {"id": "s-v22", "sample": true, "v": 2, "section": "verbal", "text": "ما عكس كلمة «الوفاء»؟", "options": ["الصدق", "الغدر", "الأمانة", "الصبر"], "answer": 1, "explain": "عكس الوفاء الغدر."},
+ {"id": "s-v23", "sample": true, "v": 2, "section": "verbal", "text": "استيعاب — «تُعدّ النخلة من أهم الأشجار في الجزيرة العربية؛ فهي تتحمّل الحرارة وقلّة الماء، ويُستفاد من ثمرها وسعفها وجذعها.» ما الصفة التي تجعل النخلة مناسبة لبيئة الجزيرة العربية حسب النص؟", "options": ["تتحمّل الحرارة وقلّة الماء", "تحتاج ماءً كثيرًا", "ثمرها حلو فقط", "لا يُستفاد منها"], "answer": 0, "explain": "النص يقول: تتحمّل الحرارة وقلّة الماء."},
+ {"id": "s-v24", "sample": true, "v": 2, "section": "verbal", "text": "استيعاب — «تُعدّ النخلة من أهم الأشجار في الجزيرة العربية؛ فهي تتحمّل الحرارة وقلّة الماء، ويُستفاد من ثمرها وسعفها وجذعها.» أي جزء من النخلة لم يذكره النص؟", "options": ["الثمر", "السعف", "الجذع", "الجذور"], "answer": 3, "explain": "ذكر النص الثمر والسعف والجذع فقط."},
+ {"id": "s-v25", "sample": true, "v": 2, "section": "verbal", "text": "تناظر لفظي — ساعة : وقت", "options": ["ميزان : وزن", "مسطرة : قلم", "بوصلة : سفر", "مرآة : زجاج"], "answer": 0, "explain": "الساعة تقيس الوقت، والميزان يقيس الوزن."}
 ];}
 
 /* ---------- state ---------- */
@@ -251,7 +291,7 @@ function defaults(){
     goals:[],tasks:[],priorities:{},
     habits:{cfg:{water:{target:8,hidden:false},sleep:{target:8,hidden:false},move:{target:30,hidden:false}},log:{}},
     notes:[],
-    qudrat:{questions:samples(),sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
+    qudrat:{questions:samples(),samplesVer:2,sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
 }
 function merge(base, obj){
   if(!obj || typeof obj!=="object" || Array.isArray(obj)) return base;
@@ -270,6 +310,12 @@ function normalize(obj){
   if(obj && obj.priorities && typeof obj.priorities==="object") s.priorities=obj.priorities;
   if(obj && obj.habits && obj.habits.log && typeof obj.habits.log==="object") s.habits.log=obj.habits.log;
   s.tasks = s.tasks.filter(function(x){return x && typeof x.title==="string";});
+  var ver = (obj && obj.qudrat && obj.qudrat.samplesVer) || 1;
+  if(obj && obj.qudrat && ver<2){
+    var have={}; s.qudrat.questions.forEach(function(q){ have[q.id]=1; });
+    samples().forEach(function(q){ if(q.v===2 && !have[q.id]) s.qudrat.questions.push(q); });
+  }
+  s.qudrat.samplesVer = 2;
   s.qudrat.questions = s.qudrat.questions.filter(function(q){return q && typeof q.text==="string" && Array.isArray(q.options) && q.options.length===4;});
   return s;
 }

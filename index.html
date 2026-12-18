@@ -286,7 +286,7 @@ function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,
 function isoNums(html){ return html.replace(/[(\d][\d\s+\-−×÷*\/=().,%²³^]*[\d)%²³]|\d/g, function(m){ return '<span class="num">'+m+'</span>'; }); }
 function rich(text){
   var parts = String(text==null?"":text).split(/\[\[|\]\]/), out="";
-  for(var i=0;i<parts.length;i++){ out += (i%2===1) ? '<span class="num">'+esc(parts[i])+'</span>' : isoNums(esc(parts[i])); }
+  for(var i=0;i<parts.length;i++){ out += (i%2===1) ? '<span class="num">'+esc(parts[i]).replace(/[\u0600-\u06FF]+/g,function(w){return '<bdi>'+w+'</bdi>';})+'</span>' : isoNums(esc(parts[i])); }
   return out;
 }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }

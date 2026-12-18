@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1b33">
+<title>مخططي ٢٠٢٧</title>
+<style>
+:root{
+  --bg:#0c162b; --panel:#142343; --panel2:#1b2d55; --line:#2a3f6e; --text:#eef1f8; --muted:#a8b3cc;
+  --gold:#d2b37a; --gold2:#b8955a; --goldsoft:rgba(210,179,122,.14); --ok:#6fcf97; --bad:#ef8f8f;
+  --study:#7fb0ff; --project:#d2b37a; --appt:#c79bff; --rest:#6fcf97;
+  --r:14px; --shadow:0 6px 20px rgba(0,0,0,.25);
+}
+html[data-theme="light"]{
+  --bg:#f5f3ee; --panel:#ffffff; --panel2:#f0ede4; --line:#dcd6c8; --text:#13213f; --muted:#5d6782;
+  --gold:#9c7a3c; --gold2:#7f6230; --goldsoft:rgba(156,122,60,.12); --ok:#2e8b57; --bad:#c0392b;
+  --study:#2f6fd6; --project:#9c7a3c; --appt:#8a4fd1; --rest:#2e8b57;
+  --shadow:0 4px 14px rgba(19,33,63,.08);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:"Segoe UI","Noto Naskh Arabic","Noto Sans Arabic",Tahoma,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.6;-webkit-text-size-adjust:100%;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--gold)}
+.num{unicode-bidi:isolate;direction:ltr;display:inline;font-variant-numeric:tabular-nums;white-space:nowrap}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 16px;padding-top:calc(10px + env(safe-area-inset-top));background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.brand{font-weight:700;font-size:1.15rem;color:var(--gold);flex:1;white-space:nowrap}
+.brand small{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.iconbtn{border:1px solid var(--line);background:var(--panel);border-radius:10px;min-width:42px;height:40px;padding:0 10px;font-weight:600}
+.layout{display:flex;max-width:1200px;margin:0 auto}
+nav.side{display:none}
+main{flex:1;min-width:0;padding:16px;padding-bottom:110px}
+nav.bottom{position:fixed;bottom:0;inset-inline:0;z-index:20;display:flex;overflow-x:auto;gap:2px;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));scrollbar-width:none}
+nav.bottom::-webkit-scrollbar{display:none}
+.navbtn{flex:1 1 0;min-width:48px;white-space:nowrap;border:0;background:transparent;border-radius:10px;padding:6px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.66rem;color:var(--muted)}
+.navbtn .ic{font-size:1.25rem;line-height:1}
+.navbtn.on{color:var(--gold);background:var(--goldsoft)}
+@media (min-width:900px){
+  nav.bottom{display:none}
+  nav.side{display:flex;flex-direction:column;gap:4px;width:210px;padding:16px 10px;position:sticky;top:62px;height:calc(100vh - 62px)}
+  nav.side .navbtn{flex-direction:row;justify-content:flex-start;font-size:.95rem;padding:10px 12px;gap:10px;flex:0 0 auto}
+  main{padding-bottom:40px}
+}
+h1{font-size:1.35rem;margin:4px 0 12px}
+h2{font-size:1.05rem;margin:0 0 10px;color:var(--gold)}
+h3{font-size:.98rem;margin:0 0 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:14px;box-shadow:var(--shadow)}
+.grid2{display:grid;gap:14px}
+@media (min-width:760px){.grid2{grid-template-columns:1fr 1fr}}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.row > .grow{flex:1 1 160px;min-width:0}
+.muted{color:var(--muted);font-size:.88rem}
+.note{background:var(--goldsoft);border:1px dashed var(--gold2);border-radius:10px;padding:8px 12px;font-size:.88rem;margin-bottom:12px}
+input[type=text],input[type=time],input[type=date],input[type=number],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:42px;width:100%;max-width:100%}
+textarea{min-height:90px;resize:vertical}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:10px;padding:8px 14px;min-height:42px;font-weight:600}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#13213f}
+.btn.ghost{background:transparent}
+.btn.danger{border-color:var(--bad);color:var(--bad);background:transparent}
+.btn.sm{min-height:34px;padding:4px 10px;font-size:.85rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:6px 12px;font-size:.88rem}
+.chip.on{background:var(--gold);color:#13213f;border-color:var(--gold);font-weight:700}
+.list{list-style:none;margin:0;padding:0}
+.item{display:flex;align-items:center;gap:8px;padding:9px 4px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .t{flex:1;min-width:0;overflow-wrap:anywhere}
+.item.done .t{text-decoration:line-through;color:var(--muted)}
+.cb{width:22px;height:22px;accent-color:var(--gold);flex:0 0 auto}
+.badge{font-size:.72rem;border-radius:999px;padding:1px 8px;border:1px solid currentColor;white-space:nowrap}
+.c-study{color:var(--study)}.c-project{color:var(--project)}.c-appt{color:var(--appt)}.c-rest{color:var(--rest)}
+.acts{display:flex;gap:4px;flex:0 0 auto}
+.mini{border:1px solid var(--line);background:transparent;border-radius:8px;min-width:34px;height:34px;padding:0 6px}
+.hours{display:grid;grid-template-columns:auto 1fr;gap:0}
+.hours .h{padding:6px 10px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem}
+.hours .s{padding:6px 8px;border-top:1px solid var(--line);min-height:36px;display:flex;flex-wrap:wrap;gap:4px}
+.pill{font-size:.82rem;border-radius:8px;padding:2px 8px;background:var(--panel2);border-inline-start:3px solid var(--gold)}
+.pill.c-study{border-color:var(--study)}.pill.c-project{border-color:var(--project)}.pill.c-appt{border-color:var(--appt)}.pill.c-rest{border-color:var(--rest)}
+.pill{color:var(--text)}
+.week{display:grid;gap:10px}
+@media (min-width:1000px){.week{grid-template-columns:repeat(7,1fr)}}
+.day{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;min-width:0}
+.day.today{border-color:var(--gold)}
+.day h3{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.day .item{padding:6px 0;font-size:.9rem}
+.bar{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;border:1px solid var(--line)}
+.bar > i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper .val{font-size:1.6rem;font-weight:700;min-width:56px;text-align:center}
+.hist{display:flex;gap:4px;align-items:flex-end;height:46px;margin-top:8px}
+.hist div{flex:1;background:var(--goldsoft);border-radius:4px 4px 0 0;position:relative;min-height:2px}
+.hist div.full{background:var(--gold)}
+.qtext{font-size:1.15rem;font-weight:600;margin:6px 0 12px;line-height:1.9}
+.opts{display:grid;gap:8px}
+@media (min-width:600px){.opts{grid-template-columns:1fr 1fr}}
+.opt{text-align:start;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:12px;min-height:50px;font-size:1.02rem}
+.opt:hover{border-color:var(--gold)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--panel2);border-radius:12px;padding:12px;text-align:center}
+.stat b{display:block;font-size:1.7rem;color:var(--gold)}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.timer{font-weight:700;color:var(--gold)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(5,10,22,.6);display:none;align-items:flex-end;justify-content:center;padding:0}
+.modal.open{display:flex}
+.sheet{background:var(--panel);width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));border:1px solid var(--line)}
+@media (min-width:600px){.modal{align-items:center}.sheet{border-radius:18px}}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+.toast{position:fixed;bottom:92px;inset-inline:0;margin:auto;width:max-content;max-width:90vw;background:var(--gold);color:#13213f;font-weight:600;padding:8px 16px;border-radius:999px;z-index:60;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.show{opacity:1}
+.setup{max-width:640px;margin:0 auto}
+.days7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.days7 .chip{padding:6px 0;text-align:center;font-size:.74rem;min-width:0;overflow-wrap:anywhere}
+.empty{color:var(--muted);font-size:.9rem;padding:6px 0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px}
+.navday{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.navday h1{margin:0;flex:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand" id="brand">مخططي <span class="num">2027</span><small id="brandSub"></small></div>
+  <button class="iconbtn" id="langBtn" data-act="lang" aria-label="language">EN</button>
+  <button class="iconbtn" id="themeBtn" data-act="theme" aria-label="theme">☾</button>
+</header>
+<div class="layout">
+  <nav class="side" id="sideNav"></nav>
+  <main id="view" tabindex="-1"></main>
+</div>
+<nav class="bottom" id="bottomNav"></nav>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="sr">
+
+<script>
+(function(){
+"use strict";
+var KEY = "makhatati2027.v1";
+
+/* ---------- translations ---------- */
+var T = {
+ar:{
+  sub:"مخطط سنتك ببساطة",
+  nav_today:"اليوم", nav_week:"أسبوعي", nav_goals:"الأهداف", nav_habits:"العادات", nav_notes:"الملاحظات", nav_qudrat:"قدراتي", nav_settings:"الإعدادات",
+  setup_title:"أهلًا بك في مخططي 2027", setup_intro:"إعداد قصير يأخذ أقل من دقيقة، وتقدر تغيّره بعدين من الإعدادات.",
+  setup_goals:"أهداف السنة", setup_goal_custom:"هدف آخر…", add:"إضافة", setup_day:"يومي", day_start:"بداية اليوم", day_end:"نهاية اليوم",
+  setup_study:"أيام الدراسة", start:"ابدأ", skip:"تخطّي الإعداد",
+  g1:"الاستعداد لاختبار القدرات", g2:"إنهاء مشروع تقني", g3:"تحسين اللغة الإنجليزية", g4:"قراءة كتاب كل شهر", g5:"المشاركة في مسابقة علمية", g6:"تنظيم وقتي",
+  top3:"أهم ثلاث أولويات", prio:"أولوية", tasks:"المهام", schedule:"جدول الساعات", task_title:"عنوان المهمة", time:"الوقت", date:"التاريخ", category:"التصنيف",
+  cat_study:"دراسة", cat_project:"مشاريع", cat_appt:"مواعيد", cat_rest:"راحة", all:"الكل",
+  no_tasks:"لا توجد مهام بعد.", edit:"تعديل", del:"حذف", save:"حفظ", cancel:"إلغاء", close:"إغلاق", move:"نقل", move_to:"نقل المهمة إلى يوم آخر",
+  today_btn:"اليوم", prev:"السابق", next:"التالي", study_day:"يوم دراسة", edit_task:"تعديل المهمة", new_task:"مهمة جديدة",
+  assistant:"مساعد التخطيط", assistant_note:"مساعد بسيط يعمل بقواعد ثابتة داخل التطبيق، وليس متصلًا بأي ذكاء اصطناعي ولا بالإنترنت.",
+  arrange:"رتّب يومي", split:"قسّم مهمة", apply:"طبّق", add_steps:"أضف الخطوات كمهام", pick_task:"اختر مهمة", no_untimed:"كل مهامك لها أوقات أو مكتملة. أضف مهمة بلا وقت ليقترح لها المساعد وقتًا.",
+  arrange_intro:"اقتراح ترتيب لمهامك التي بلا وقت (الأولويات أولًا، الدراسة في أول اليوم، واستراحة قصيرة بعد كل ساعتين):",
+  split_intro:"خطوات مقترحة:", rest_block:"استراحة قصيرة",
+  week_title:"أسبوعي", filters:"عرض", add_here:"إضافة",
+  goals_title:"أهداف السنة", goal_name:"الهدف", progress:"التقدم", no_goals:"لم تُضف أهداف بعد.", goal_done:"تحقق",
+  habits_title:"العادات", habits_note:"تتبّع يدوي فقط. التطبيق لا يسأل عن أي معلومات صحية.", water:"الماء", sleep:"النوم", move_h:"الحركة",
+  u_water:"كوب", u_sleep:"ساعة", u_move:"دقيقة", target:"الهدف اليومي", hide:"إخفاء", show:"إظهار", hidden_habits:"عادات مخفية", last7:"آخر 7 أيام", edit_target:"تغيير الهدف",
+  notes_title:"الملاحظات", note_ph:"اكتب ملاحظتك…", no_notes:"لا توجد ملاحظات بعد.", voice:"إدخال صوتي", voice_stop:"إيقاف الاستماع", voice_unsupported:"الإدخال الصوتي غير مدعوم في هذا المتصفح، والكتابة تعمل كالمعتاد.",
+  voice_consent_title:"قبل تشغيل الإدخال الصوتي", voice_consent:"سيطلب المتصفح إذن استخدام الميكروفون. التطبيق لا يسجّل الصوت ولا يحفظه؛ يحفظ النص فقط بعد أن تضغط حفظ. انتبه: بعض المتصفحات (مثل Chrome) تحوّل الكلام إلى نص عبر خوادمها، لذلك قد يحتاج اتصالًا بالإنترنت ويخرج الصوت من جهازك إلى المتصفح المزوّد.", voice_ok:"موافق، شغّل الميكروفون", listening:"أستمع الآن…", voice_err:"تعذّر تشغيل الإدخال الصوتي",
+  q_title:"قدراتي", q_practice:"تدريب", q_bank:"بنك الأسئلة", q_stats:"إحصاءات", section:"القسم", sec_quant:"كمي", sec_verbal:"لفظي", sec_mixed:"مختلط",
+  timer:"مؤقّت", timer_off:"بدون مؤقّت", minutes:"دقائق", start_session:"ابدأ جلسة (5 أسئلة)", new_q:"سؤال جديد", q_of:"سؤال", of:"من", time_left:"الوقت المتبقي",
+  result:"نتيجتك", correct_ans:"الجواب الصحيح", your_ans:"جوابك", no_ans:"بلا إجابة", wrongs:"الأسئلة التي أخطأت فيها", all_right:"ممتاز! ما فيه ولا غلطة.",
+  retry_wrong:"أعد جلسة بالغلطات فقط", new_session:"جلسة جديدة", back:"رجوع", end_session:"إنهاء الجلسة",
+  samples_note:"الأسئلة التي عليها «مثال» أسئلة تجريبية للتجربة فقط، وليست أسئلة رسمية من اختبار القدرات.", sample:"مثال",
+  add_q:"إضافة سؤال", edit_q:"تعديل السؤال", q_text:"نص السؤال", option:"الخيار", correct:"الجواب الصحيح", explain:"شرح (اختياري)",
+  math_hint:"لكتابة معادلة تُقرأ من اليسار لليمين ضعها بين [[ ]] مثل [[2س + 6 = 20]]. الأرقام تُعزل تلقائيًا.",
+  not_enough:"لا توجد أسئلة كافية في هذا القسم. أضف أسئلة من بنك الأسئلة.", no_more_new:"لا يوجد سؤال آخر غير مستخدم في هذه الجلسة.",
+  streak:"سلسلة أيام التدريب", day_u:"يوم", week_correct:"صحيح هذا الأسبوع", best:"أفضل نتيجة", sessions:"عدد الجلسات", last_sessions:"آخر الجلسات", none_yet:"لا توجد جلسات بعد.",
+  last_wrong:"غلطات آخر جلسة", q_count:"عدد الأسئلة", fill_all:"أكمل نص السؤال والخيارات الأربعة.",
+  settings_title:"الإعدادات", my_day:"يومي وأيام الدراسة", appearance:"المظهر واللغة", theme_dark:"داكن", theme_light:"فاتح", language:"اللغة",
+  data:"البيانات", data_note:"كل البيانات محفوظة في هذا المتصفح فقط على جهازك. لا يوجد حساب ولا إرسال بيانات.",
+  export:"تصدير نسخة احتياطية (JSON)", import:"استيراد نسخة احتياطية", clear:"مسح كل البيانات", rerun:"إعادة الإعداد الأولي",
+  clear_q:"متأكد من مسح كل البيانات؟ لا يمكن التراجع، وننصح بتصدير نسخة احتياطية أولًا.", clear_yes:"نعم، امسح كل شيء",
+  import_q:"سيستبدل الاستيراد كل بياناتك الحالية بمحتوى الملف. متابعة؟", import_yes:"نعم، استورد", import_bad:"الملف ليس نسخة احتياطية صالحة من مخططي 2027.", imported:"تم الاستيراد",
+  saved:"تم الحفظ", deleted:"تم الحذف", moved:"تم النقل", exported:"تم تصدير الملف", cleared:"تم مسح البيانات", confirm_del:"حذف هذا العنصر؟",
+  offline:"يعمل بدون إنترنت", required:"اكتب العنوان أولًا",
+  export_how:"نزّل الملف، أو انسخ النص واحفظه في مكان آمن (ملاحظات الجوال مثلًا) إذا ما اشتغل التنزيل على جهازك.", download_file:"تنزيل ملف JSON", copy_text:"نسخ النص", copied:"تم النسخ", copy_manual:"حدّد النص وانسخه يدويًا", copy_instead:"التنزيل غير متاح هنا، استخدم نسخ النص",
+  import_how:"اختر ملف النسخة الاحتياطية، أو الصق نص JSON هنا.", choose_file:"اختيار ملف", import_pasted:"استيراد النص الملصق"
+},
+en:{
+  sub:"Your year, simply planned",
+  nav_today:"Today", nav_week:"My week", nav_goals:"Goals", nav_habits:"Habits", nav_notes:"Notes", nav_qudrat:"Qudrat", nav_settings:"Settings",
+  setup_title:"Welcome to Makhatati 2027", setup_intro:"A quick setup, under a minute. You can change it later in Settings.",
+  setup_goals:"Goals for the year", setup_goal_custom:"Another goal…", add:"Add", setup_day:"My day", day_start:"Day starts", day_end:"Day ends",
+  setup_study:"Study days", start:"Start", skip:"Skip setup",
+  g1:"Prepare for the Qudrat test", g2:"Finish a tech project", g3:"Improve my English", g4:"Read a book every month", g5:"Enter a science competition", g6:"Organize my time",
+  top3:"Top 3 priorities", prio:"Priority", tasks:"Tasks", schedule:"Hourly schedule", task_title:"Task title", time:"Time", date:"Date", category:"Category",
+  cat_study:"Study", cat_project:"Projects", cat_appt:"Appointments", cat_rest:"Rest", all:"All",
+  no_tasks:"No tasks yet.", edit:"Edit", del:"Delete", save:"Save", cancel:"Cancel", close:"Close", move:"Move", move_to:"Move task to another day",
+  today_btn:"Today", prev:"Previous", next:"Next", study_day:"Study day", edit_task:"Edit task", new_task:"New task",
+  assistant:"Planning helper", assistant_note:"A simple rule-based helper built into the app. It is not connected to any AI or to the internet.",
+  arrange:"Arrange my day", split:"Split a task", apply:"Apply", add_steps:"Add steps as tasks", pick_task:"Pick a task", no_untimed:"All your tasks have times or are done. Add a task without a time and the helper will suggest one.",
+  arrange_intro:"Suggested order for your untimed tasks (priorities first, study early, a short break every two hours):",
+  split_intro:"Suggested steps:", rest_block:"Short break",
+  week_title:"My week", filters:"Show", add_here:"Add",
+  goals_title:"Goals for the year", goal_name:"Goal", progress:"Progress", no_goals:"No goals yet.", goal_done:"Achieved",
+  habits_title:"Habits", habits_note:"Manual tracking only. The app never asks for health information.", water:"Water", sleep:"Sleep", move_h:"Movement",
+  u_water:"cups", u_sleep:"hours", u_move:"minutes", target:"Daily target", hide:"Hide", show:"Show", hidden_habits:"Hidden habits", last7:"Last 7 days", edit_target:"Change target",
+  notes_title:"Notes", note_ph:"Write a note…", no_notes:"No notes yet.", voice:"Voice input", voice_stop:"Stop listening", voice_unsupported:"Voice input isn't supported in this browser. Typing works as usual.",
+  voice_consent_title:"Before turning on voice input", voice_consent:"Your browser will ask for microphone permission. The app does not record or store audio; it only keeps the text once you press Save. Note: some browsers (such as Chrome) turn speech into text on their own servers, so it may need internet and your voice leaves the device to the browser's provider.", voice_ok:"OK, turn on the microphone", listening:"Listening…", voice_err:"Voice input couldn't start",
+  q_title:"Qudrat practice", q_practice:"Practice", q_bank:"Question bank", q_stats:"Stats", section:"Section", sec_quant:"Quantitative", sec_verbal:"Verbal", sec_mixed:"Mixed",
+  timer:"Timer", timer_off:"No timer", minutes:"min", start_session:"Start session (5 questions)", new_q:"New question", q_of:"Question", of:"of", time_left:"Time left",
+  result:"Your result", correct_ans:"Correct answer", your_ans:"Your answer", no_ans:"No answer", wrongs:"Questions you missed", all_right:"Great! No mistakes.",
+  retry_wrong:"Retry my mistakes only", new_session:"New session", back:"Back", end_session:"End session",
+  samples_note:"Questions marked \"Sample\" are practice examples only, not official Qudrat questions. They are written in Arabic.", sample:"Sample",
+  add_q:"Add question", edit_q:"Edit question", q_text:"Question text", option:"Option", correct:"Correct answer", explain:"Explanation (optional)",
+  math_hint:"To show an equation left-to-right, wrap it in [[ ]] like [[2x + 6 = 20]]. Numbers are isolated automatically.",
+  not_enough:"Not enough questions in this section. Add some in the question bank.", no_more_new:"No other unused question for this session.",
+  streak:"Practice streak", day_u:"days", week_correct:"Correct this week", best:"Best result", sessions:"Sessions", last_sessions:"Recent sessions", none_yet:"No sessions yet.",
+  last_wrong:"Mistakes from last session", q_count:"Questions", fill_all:"Fill in the question and all four options.",
+  settings_title:"Settings", my_day:"My day and study days", appearance:"Look and language", theme_dark:"Dark", theme_light:"Light", language:"Language",
+  data:"Data", data_note:"All data stays in this browser on your device. No account, nothing is sent anywhere.",
+  export:"Export backup (JSON)", import:"Import backup", clear:"Clear all data", rerun:"Run setup again",
+  clear_q:"Clear all data? This can't be undone. Exporting a backup first is a good idea.", clear_yes:"Yes, clear everything",
+  import_q:"Importing replaces all your current data with the file's contents. Continue?", import_yes:"Yes, import", import_bad:"This file isn't a valid Makhatati 2027 backup.", imported:"Imported",
+  saved:"Saved", deleted:"Deleted", moved:"Moved", exported:"File exported", cleared:"Data cleared", confirm_del:"Delete this item?",
+  offline:"Works offline", required:"Type a title first",
+  export_how:"Download the file, or copy the text and keep it somewhere safe (like your phone's notes) if downloading doesn't work on your device.", download_file:"Download JSON file", copy_text:"Copy text", copied:"Copied", copy_manual:"Select the text and copy it manually", copy_instead:"Download isn't available here, use Copy text",
+  import_how:"Choose the backup file, or paste the JSON text here.", choose_file:"Choose file", import_pasted:"Import pasted text"
+}};
+var DAYS = {ar:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
+var CATS = ["study","project","appt","rest"];
+
+/* ---------- sample questions (examples, not official) ---------- */
+function samples(){ return [
+ {id:"s-q1",sample:true,section:"quant",text:"كم يساوي [[3 + 4 × 2]] ؟",options:["14","11","10","9"],answer:1,explain:"الضرب قبل الجمع: [[4 × 2 = 8]] ثم [[3 + 8 = 11]]."},
+ {id:"s-q2",sample:true,section:"quant",text:"إذا كان [[2س + 6 = 20]] فما قيمة س؟",options:["6","7","8","13"],answer:1,explain:"[[2س = 20 − 6 = 14]] إذن [[س = 14 ÷ 2 = 7]]."},
+ {id:"s-q3",sample:true,section:"quant",text:"مستطيل طوله 8 سم وعرضه 5 سم، كم محيطه؟",options:["13 سم","26 سم","40 سم","30 سم"],answer:1,explain:"المحيط = [[2 × (8 + 5) = 26]] سم."},
+ {id:"s-q4",sample:true,section:"quant",text:"كم يساوي 25% من 80؟",options:["15","20","25","32"],answer:1,explain:"[[80 ÷ 4 = 20]]."},
+ {id:"s-q5",sample:true,section:"quant",text:"ما العدد التالي في المتتابعة: 2، 6، 18، 54، … ؟",options:["108","72","162","216"],answer:2,explain:"كل عدد يُضرب في 3: [[54 × 3 = 162]]."},
+ {id:"s-v1",sample:true,section:"verbal",text:"تناظر لفظي — قلم : كتابة",options:["مقص : قص","كتاب : مكتبة","ورقة : شجرة","حبر : لون"],answer:0,explain:"القلم أداة الكتابة، والمقص أداة القص."},
+ {id:"s-v2",sample:true,section:"verbal",text:"ما مرادف كلمة «الجَلَد»؟",options:["الغضب","الصبر","السرعة","الخوف"],answer:1,explain:"الجَلَد: الصبر والقوة على التحمّل."},
+ {id:"s-v3",sample:true,section:"verbal",text:"ما عكس كلمة «الإسراف»؟",options:["التبذير","الإنفاق","الاقتصاد","الكرم"],answer:2,explain:"الإسراف تجاوز الحد في الإنفاق، وعكسه الاقتصاد والاعتدال."},
+ {id:"s-v4",sample:true,section:"verbal",text:"أكمل: «العلمُ في الصغر كالنقش على …»",options:["الماء","الرمل","الورق","الحجر"],answer:3,explain:"المثل: العلم في الصغر كالنقش على الحجر، أي يثبت ولا يُمحى."},
+ {id:"s-v5",sample:true,section:"verbal",text:"ما الكلمة المختلفة عن البقية؟",options:["تفاحة","برتقالة","جزرة","موزة"],answer:2,explain:"الجزرة من الخضار، والبقية فواكه."}
+];}
+
+/* ---------- state ---------- */
+function defaults(){
+  var dark = !(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches);
+  return {app:"makhatati2027",version:1,
+    settings:{lang:"ar",theme:dark?"dark":"light",setupDone:false,dayStart:"07:00",dayEnd:"22:00",studyDays:[0,1,2,3,4]},
+    goals:[],tasks:[],priorities:{},
+    habits:{cfg:{water:{target:8,hidden:false},sleep:{target:8,hidden:false},move:{target:30,hidden:false}},log:{}},
+    notes:[],
+    qudrat:{questions:samples(),sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
+}
+function merge(base, obj){
+  if(!obj || typeof obj!=="object" || Array.isArray(obj)) return base;
+  Object.keys(base).forEach(function(k){
+    if(!(k in obj)) return;
+    var b=base[k], o=obj[k];
+    if(b && typeof b==="object" && !Array.isArray(b)) base[k]=merge(b,o);
+    else if(Array.isArray(b)) base[k]=Array.isArray(o)?o:b;
+    else if(typeof o===typeof b) base[k]=o;
+  });
+  // keep dynamic keys for maps
+  return base;
+}
+function normalize(obj){
+  var s = merge(defaults(), obj);
+  if(obj && obj.priorities && typeof obj.priorities==="object") s.priorities=obj.priorities;
+  if(obj && obj.habits && obj.habits.log && typeof obj.habits.log==="object") s.habits.log=obj.habits.log;
+  s.tasks = s.tasks.filter(function(x){return x && typeof x.title==="string";});
+  s.qudrat.questions = s.qudrat.questions.filter(function(q){return q && typeof q.text==="string" && Array.isArray(q.options) && q.options.length===4;});
+  return s;
+}
+var S;
+function load(){
+  try{ var raw=localStorage.getItem(KEY); S = raw? normalize(JSON.parse(raw)) : defaults(); }
+  catch(e){ S = defaults(); }
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast("⚠"); } }
+
+/* ---------- helpers ---------- */
+function t(k){ return (T[S.settings.lang]||T.ar)[k] || T.ar[k] || k; }
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;"); }
+function isoNums(html){ return html.replace(/[(\d][\d\s+\-−×÷*\/=().,%²³^]*[\d)%²³]|\d/g, function(m){ return '<span class="num">'+m+'</span>'; }); }
+function rich(text){
+  var parts = String(text==null?"":text).split(/\[\[|\]\]/), out="";
+  for(var i=0;i<parts.length;i++){ out += (i%2===1) ? '<span class="num">'+esc(parts[i])+'</span>' : isoNums(esc(parts[i])); }
+  return out;
+}
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function pad(n){ return (n<10?"0":"")+n; }
+function dstr(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function parseD(s){ var p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+function today(){ return dstr(new Date()); }
+function addDays(s,n){ var d=parseD(s); d.setDate(d.getDate()+n); return dstr(d); }
+function weekStart(s){ var d=parseD(s); d.setDate(d.getDate()-d.getDay()); return dstr(d); }
+function fmtDate(s,opt){
+  var loc = S.settings.lang==="ar" ? "ar-u-ca-gregory-nu-latn" : "en-GB";
+  try{ return parseD(s).toLocaleDateString(loc, opt||{weekday:"long",day:"numeric",month:"long"}); }catch(e){ return s; }
+}
+function toMin(hm){ if(!hm) return null; var p=hm.split(":"); return (+p[0])*60+(+p[1]); }
+function fromMin(m){ m=((m%1440)+1440)%1440; return pad(Math.floor(m/60))+":"+pad(m%60); }
+function fmtTime(hm){
+  if(!hm) return "";
+  var m=toMin(hm), h=Math.floor(m/60), mi=m%60, ap;
+  if(S.settings.lang==="ar"){ ap = h<12?"ص":"م"; } else { ap = h<12?"AM":"PM"; }
+  var h12 = h%12===0?12:h%12;
+  return '<span class="num">'+h12+":"+pad(mi)+'</span> '+ap;
+}
+function catLabel(c){ return t("cat_"+c); }
+function toast(msg){ var el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove("show");},1800); }
+function byId(id,arr){ for(var i=0;i<arr.length;i++) if(arr[i].id===id) return arr[i]; return null; }
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var x=a[i]; a[i]=a[j]; a[j]=x; } return a; }
+
+/* ---------- UI state (not saved) ---------- */
+var ui = {page:"today", day:null, weekRef:null, filter:"all", qtab:"practice", qsec:"all", session:null, result:null, assistant:null, setupGoals:null, voice:null};
+
+/* ---------- shell ---------- */
+var PAGES=[["today","☀"],["week","🗓"],["goals","🎯"],["habits","💧"],["notes","📝"],["qudrat","🧠"],["settings","⚙"]];
+function applyShell(){
+  var L=S.settings.lang;
+  document.documentElement.lang = L;
+  document.documentElement.dir = L==="ar"?"rtl":"ltr";
+  document.documentElement.setAttribute("data-theme", S.settings.theme);
+  var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content = S.settings.theme==="dark"?"#0c162b":"#f5f3ee";
+  document.title = L==="ar"?"مخططي ٢٠٢٧":"Makhatati 2027";
+  document.getElementById("brand").innerHTML = (L==="ar"?"مخططي ":"Makhatati ")+'<span class="num">2027</span><small>'+esc(t("sub"))+' · '+esc(t("offline"))+'</small>';
+  var lb=document.getElementById("langBtn"); lb.textContent = L==="ar"?"EN":"ع"; lb.setAttribute("aria-label", L==="ar"?"Switch to English":"التبديل للعربية");
+  var tb=document.getElementById("themeBtn"); tb.textContent = S.settings.theme==="dark"?"☀":"☾"; tb.setAttribute("aria-label", S.settings.theme==="dark"?t("theme_light"):t("theme_dark"));
+  var html = PAGES.map(function(p){ return '<button class="navbtn'+(ui.page===p[0]?" on":"")+'" data-act="go" data-page="'+p[0]+'"'+(ui.page===p[0]?' aria-current="page"':'')+'><span class="ic" aria-hidden="true">'+p[1]+'</span><span>'+esc(t("nav_"+p[0]))+'</span></button>'; }).join("");
+  var show = S.settings.setupDone;
+  document.getElementById("sideNav").innerHTML = show?html:"";
+  document.getElementById("bottomNav").innerHTML = show?html:"";
+  document.getElementById("bottomNav").style.display = show?"":"none";
+}
+function render(){
+  applyShell();
+  var v=document.getElementById("view"), h;
+  if(!S.settings.setupDone) h=vSetup();
+  else h = ({today:vToday,week:vWeek,goals:vGoals,habits:vHabits,notes:vNotes,qudrat:vQudrat,settings:vSettings}[ui.page]||vToday)();
+  v.innerHTML = h;
+  if(ui.page==="qudrat") tickTimer();
+}
+
+/* ---------- setup ---------- */
+function vSetup(){
+  if(!ui.setupGoals){ ui.setupGoals = S.goals.map(function(g){return g.title;}); }
+  var presets=["g1","g2","g3","g4","g5","g6"].map(function(k){return t(k);});
+  var all = presets.slice(); ui.setupGoals.forEach(function(g){ if(all.indexOf(g)<0) all.push(g); });
+  var st=S.settings;
+  return '<div class="setup"><div class="card"><h1>'+rich(t("setup_title"))+'</h1><p class="muted">'+esc(t("setup_intro"))+'</p></div>'+
+  '<div class="card"><h2>1 · '+esc(t("setup_goals"))+'</h2><div class="chips" id="goalChips">'+
+    all.map(function(g){ var on=ui.setupGoals.indexOf(g)>=0; return '<button class="chip'+(on?" on":"")+'" data-act="sgoal" data-v="'+esc(g)+'" aria-pressed="'+on+'">'+esc(g)+'</button>'; }).join("")+
+  '</div><div class="row" style="margin-top:10px"><input type="text" class="grow" id="sgCustom" placeholder="'+esc(t("setup_goal_custom"))+'" maxlength="80"><button class="btn" data-act="sgoalAdd">'+esc(t("add"))+'</button></div></div>'+
+  '<div class="card"><h2>2 · '+esc(t("setup_day"))+'</h2><div class="grid2"><div class="field"><label for="sStart">'+esc(t("day_start"))+'</label><input type="time" id="sStart" value="'+esc(st.dayStart)+'"></div><div class="field"><label for="sEnd">'+esc(t("day_end"))+'</label><input type="time" id="sEnd" value="'+esc(st.dayEnd)+'"></div></div></div>'+
+  '<div class="card"><h2>3 · '+esc(t("setup_study"))+'</h2>'+daysPicker("sdays", st.studyDays)+'</div>'+
+  '<div class="row"><button class="btn gold grow" data-act="setupDone">'+esc(t("start"))+'</button><button class="btn ghost" data-act="setupSkip">'+esc(t("skip"))+'</button></div></div>';
+}
+function daysPicker(name, sel){
+  var L=S.settings.lang;
+  return '<div class="days7" data-group="'+name+'">'+DAYS[L].map(function(d,i){ var on=sel.indexOf(i)>=0; return '<button class="chip'+(on?" on":"")+'" data-act="dayToggle" data-i="'+i+'" aria-pressed="'+on+'">'+esc(L==="ar"?d.replace("ال",""):d)+'</button>'; }).join("")+'</div>';
+}
+function readDays(name){ var out=[]; document.querySelectorAll('[data-group="'+name+'"] .chip.on').forEach(function(b){ out.push(+b.getAttribute("data-i")); }); return out; }
+function finishSetup(skip){
+  if(!skip){
+    var st=S.settings;
+    st.dayStart = document.getElementById("sStart").value || "07:00";
+    st.dayEnd = document.getElementById("sEnd").value || "22:00";
+    st.studyDays = readDays("sdays");
+    var existing = S.goals.map(function(g){return g.title;});
+    ui.setupGoals.forEach(function(g){ if(existing.indexOf(g)<0) S.goals.push({id:uid(),title:g,progress:0,done:false}); });
+    S.goals = S.goals.filter(function(g){ return ui.setupGoals.indexOf(g.title)>=0 || g.progress>0; });
+  }
+  S.settings.setupDone=true; ui.setupGoals=null; save(); ui.page="today"; render();
+}
+
+/* ---------- today ---------- */
+function tasksOn(d){ return S.tasks.filter(function(x){return x.date===d;}).sort(function(a,b){ return (a.time||"99")<(b.time||"99")?-1:(a.time||"99")>(b.time||"99")?1:0; }); }
+function catOptions(sel){ return CATS.map(function(c){ return '<option value="'+c+'"'+(c===sel?" selected":"")+'>'+esc(catLabel(c))+'</option>'; }).join(""); }
+function taskItem(x, compact){
+  return '<li class="item'+(x.done?" done":"")+'" data-id="'+x.id+'"><input type="checkbox" class="cb" data-ch="taskDone" data-id="'+x.id+'"'+(x.done?" checked":"")+' aria-label="'+esc(x.title)+'">'+
+   '<span class="t">'+rich(x.title)+(compact?'':' ')+'<br><span class="muted">'+(x.time?fmtTime(x.time)+' · ':'')+'<span class="badge c-'+x.cat+'">'+esc(catLabel(x.cat))+'</span></span></span>'+
+   '<span class="acts">'+(compact?'<button class="mini" data-act="moveTask" data-id="'+x.id+'" title="'+esc(t("move"))+'" aria-label="'+esc(t("move"))+'">⇄</button>':'')+
+   '<button class="mini" data-act="editTask" data-id="'+x.id+'" title="'+esc(t("edit"))+'" aria-label="'+esc(t("edit"))+'">✎</button>'+
+   '<button class="mini" data-act="delTask" data-id="'+x.id+'" title="'+esc(t("del"))+'" aria-label="'+esc(t("del"))+'">🗑</button></span></li>';
+}
+function getPrios(d){ var p=S.priorities[d]; if(!p||!Array.isArray(p)) p=[{text:"",done:false},{text:"",done:false},{text:"",done:false}]; return p; }
+function vToday(){
+  var d = ui.day || today(), isToday = d===today();
+  var p = getPrios(d), list = tasksOn(d);
+  var sday = S.settings.studyDays.indexOf(parseD(d).getDay())>=0;
+  var h = '<div class="navday"><button class="mini" data-act="dayNav" data-n="-1" aria-label="'+esc(t("prev"))+'">'+(S.settings.lang==="ar"?"›":"‹")+'</button><h1>'+esc(fmtDate(d))+'</h1>'+
+    (isToday?'':'<button class="btn sm" data-act="dayToday">'+esc(t("today_btn"))+'</button>')+
+    '<button class="mini" data-act="dayNav" data-n="1" aria-label="'+esc(t("next"))+'">'+(S.settings.lang==="ar"?"‹":"›")+'</button></div>'+
+    (sday?'<p class="muted" style="margin-top:-6px">📚 '+esc(t("study_day"))+'</p>':'');
+  h += '<div class="grid2"><div>';
+  h += '<div class="card"><h2>'+esc(t("top3"))+'</h2>'+p.map(function(x,i){ return '<div class="row" style="margin-bottom:8px"><input type="checkbox" class="cb" data-ch="prioDone" data-i="'+i+'"'+(x.done?" checked":"")+' aria-label="'+esc(t("prio"))+' '+(i+1)+'"><input type="text" class="grow" data-ch="prioText" data-i="'+i+'" value="'+esc(x.text)+'" placeholder="'+esc(t("prio"))+' '+(i+1)+'" maxlength="120"></div>'; }).join("")+'</div>';
+  h += '<div class="card"><h2>'+esc(t("tasks"))+'</h2>'+
+    '<form class="row" data-form="addTask" style="margin-bottom:8px"><input type="text" class="grow" name="title" placeholder="'+esc(t("task_title"))+'" maxlength="140" aria-label="'+esc(t("task_title"))+'"><input type="time" name="time" style="width:auto" aria-label="'+esc(t("time"))+'"><select name="cat" style="width:auto" aria-label="'+esc(t("category"))+'">'+catOptions("study")+'</select><button class="btn gold" type="submit">'+esc(t("add"))+'</button></form>'+
+    (list.length? '<ul class="list" id="todayTasks">'+list.map(function(x){return taskItem(x,true);}).join("")+'</ul>' : '<p class="empty">'+esc(t("no_tasks"))+'</p>')+'</div>';
+  h += '<div class="card"><h2>'+esc(t("assistant"))+'</h2><p class="muted">'+esc(t("assistant_note"))+'</p><div class="row"><button class="btn" data-act="arrange">'+esc(t("arrange"))+'</button><button class="btn" data-act="splitPick">'+esc(t("split"))+'</button></div><div id="assistOut">'+assistantOut()+'</div></div>';
+  h += '</div><div>';
+  h += '<div class="card"><h2>'+esc(t("schedule"))+'</h2><div class="hours">'+hoursGrid(d,list)+'</div></div>';
+  h += '</div></div>';
+  return h;
+}
+function hoursGrid(d,list){
+  var s=Math.floor(toMin(S.settings.dayStart)/60), e=Math.ceil(toMin(S.settings.dayEnd)/60);
+  if(isNaN(s)) s=7; if(isNaN(e)) e=22; if(e<=s) e+=24; if(e-s>24) e=s+24;
+  var out="";
+  for(var h=s; h<e; h++){
+    var hh=h%24;
+    var items=list.filter(function(x){ return x.time && Math.floor(toMin(x.time)/60)===hh; });
+    out += '<div class="h">'+fmtTime(pad(hh)+":00")+'</div><div class="s">'+items.map(function(x){ return '<span class="pill c-'+x.cat+'"'+(x.done?' style="opacity:.55;text-decoration:line-through"':'')+'>'+fmtTime(x.time)+' '+rich(x.title)+'</span>'; }).join("")+'</div>';
+  }
+  var outside=list.filter(function(x){ if(!x.time) return false; var m=Math.floor(toMin(x.time)/60); var mm=m<s?m+24:m; return mm<s||mm>=e; });
+  if(outside.length) out+='<div class="h">…</div><div class="s">'+outside.map(function(x){return '<span class="pill c-'+x.cat+'">'+fmtTime(x.time)+' '+rich(x.title)+'</span>';}).join("")+'</div>';
+  return out;
+}
+/* rule-based assistant */
+function arrangeDay(d){
+  var list=tasksOn(d).filter(function(x){return !x.done;});
+  var untimed=list.filter(function(x){return !x.time;});
+  if(!untimed.length) return null;
+  var prios=getPrios(d).map(function(p){return (p.text||"").trim().toLowerCase();}).filter(Boolean);
+  function score(x){
+    var tl=x.title.toLowerCase(), isP=prios.some(function(p){ return p && (tl.indexOf(p)>=0 || p.indexOf(tl)>=0); });
+    var base={study:1,project:2,appt:3,rest:4}[x.cat]||5;
+    return (isP?0:10)+base;
+  }
+  untimed.sort(function(a,b){return score(a)-score(b);});
+  var busy=list.filter(function(x){return x.time;}).map(function(x){var m=toMin(x.time);return [m,m+60];});
+  var now=new Date(), cur=toMin(S.settings.dayStart)||420;
+  if(d===today()){ var nm=now.getHours()*60+now.getMinutes(); nm=Math.ceil(nm/15)*15; if(nm>cur) cur=nm; }
+  var end=toMin(S.settings.dayEnd)||1320; if(end<=toMin(S.settings.dayStart)) end+=1440;
+  var plan=[], worked=0;
+  function free(m){ return !busy.some(function(b){ return m<b[1] && m+60>b[0]; }); }
+  untimed.forEach(function(x){
+    var dur = x.cat==="rest"?30:60;
+    if(worked>=120 && x.cat!=="rest"){ plan.push({rest:true,time:fromMin(cur)}); cur+=15; worked=0; }
+    var guard=0; while(!free(cur) && guard<96){ cur+=15; guard++; }
+    plan.push({id:x.id,title:x.title,cat:x.cat,time:fromMin(cur),late:cur+dur>end});
+    busy.push([cur,cur+dur]); cur+=dur; worked = x.cat==="rest"?0:worked+dur;
+  });
+  return plan;
+}
+var SPLIT={
+ study:{ar:["حدّد الدرس أو الفصل المطلوب بالضبط","اقرأ أو شاهد الشرح 25 دقيقة","استراحة 5 دقائق","حل 5 أسئلة تدريبية على نفس الجزء","راجع الأخطاء واكتب ملاحظة قصيرة"],en:["Pin down the exact lesson or chapter","Read or watch the explanation for 25 minutes","Take a 5-minute break","Solve 5 practice questions on the same part","Review mistakes and write a short note"]},
+ project:{ar:["اكتب الناتج المطلوب في جملة واحدة","قسّم العمل إلى أجزاء صغيرة واختر أولها","اشتغل على الجزء الأول 45 دقيقة","اختبر أو راجع ما أنجزته","دوّن الخطوة التالية لتبدأ منها لاحقًا"],en:["Write the expected outcome in one sentence","Break the work into small parts and pick the first","Work on the first part for 45 minutes","Test or review what you did","Note the next step to pick up later"]},
+ appt:{ar:["تأكّد من الوقت والمكان","جهّز ما تحتاجه (أوراق، أسئلة، ملفات)","حدّد وقت الخروج","بعد الموعد: دوّن ما اتُّفق عليه"],en:["Confirm the time and place","Prepare what you need (papers, questions, files)","Set your leaving time","After it: note what was agreed"]},
+ rest:{ar:["ابتعد عن الشاشة","تحرّك أو امشِ قليلًا","اشرب ماء","ارجع بخطوة واحدة واضحة"],en:["Step away from the screen","Move or walk a little","Drink water","Come back with one clear next step"]}
+};
+function assistantOut(){
+  var a=ui.assistant; if(!a) return "";
+  if(a.type==="empty") return '<p class="empty">'+esc(t("no_untimed"))+'</p>';
+  if(a.type==="arrange"){
+    return '<p class="muted" style="margin-top:10px">'+esc(t("arrange_intro"))+'</p><ul class="list">'+a.plan.map(function(p){
+      return p.rest? '<li class="item"><span class="t">'+fmtTime(p.time)+' · '+esc(t("rest_block"))+'</span></li>' :
+      '<li class="item"><span class="t">'+fmtTime(p.time)+' · '+rich(p.title)+(p.late?' <span class="bad">⚠</span>':'')+'</span><span class="badge c-'+p.cat+'">'+esc(catLabel(p.cat))+'</span></li>';
+    }).join("")+'</ul><button class="btn gold" data-act="applyArrange" style="margin-top:8px">'+esc(t("apply"))+'</button>';
+  }
+  if(a.type==="split"){
+    var x=byId(a.id,S.tasks); if(!x) return "";
+    return '<p class="muted" style="margin-top:10px">'+esc(t("split_intro"))+' <b>'+rich(x.title)+'</b></p><ol>'+a.steps.map(function(s){return '<li>'+rich(s)+'</li>';}).join("")+'</ol><button class="btn gold" data-act="applySplit">'+esc(t("add_steps"))+'</button>';
+  }
+  return "";
+}
+
+/* ---------- week ---------- */
+function vWeek(){
+  var ref=ui.weekRef||today(), ws=weekStart(ref), L=S.settings.lang;
+  var h='<div class="navday"><button class="mini" data-act="weekNav" data-n="-7" aria-label="'+esc(t("prev"))+'">'+(L==="ar"?"›":"‹")+'</button><h1>'+esc(t("week_title"))+' · '+esc(fmtDate(ws,{day:"numeric",month:"short"}))+' – '+esc(fmtDate(addDays(ws,6),{day:"numeric",month:"short"}))+'</h1>'+
+    (weekStart(today())===ws?'':'<button class="btn sm" data-act="weekToday">'+esc(t("today_btn"))+'</button>')+
+    '<button class="mini" data-act="weekNav" data-n="7" aria-label="'+esc(t("next"))+'">'+(L==="ar"?"‹":"›")+'</button></div>';
+  h+='<div class="row" style="margin-bottom:12px"><span class="muted">'+esc(t("filters"))+':</span><div class="chips">'+["all"].concat(CATS).map(function(c){ var on=ui.filter===c; return '<button class="chip'+(on?" on":"")+'" data-act="filter" data-v="'+c+'" aria-pressed="'+on+'">'+esc(c==="all"?t("all"):catLabel(c))+'</button>'; }).join("")+'</div></div>';
+  h+='<div class="week">';
+  for(var i=0;i<7;i++){
+    var d=addDays(ws,i), list=tasksOn(d).filter(function(x){return ui.filter==="all"||x.cat===ui.filter;});
+    var sday=S.settings.studyDays.indexOf(i)>=0;
+    h+='<section class="day'+(d===today()?" today":"")+'" data-date="'+d+'"><h3><span>'+esc(DAYS[L][i])+' <span class="muted">'+esc(fmtDate(d,{day:"numeric",month:"numeric"}))+'</span>'+(sday?' 📚':'')+'</span><button class="mini" data-act="addOnDay" data-date="'+d+'" aria-label="'+esc(t("add_here"))+'">＋</button></h3>'+
+      (list.length?'<ul class="list">'+list.map(function(x){return taskItem(x,true);}).join("")+'</ul>':'<p class="empty">—</p>')+'</section>';
+  }
+  return h+'</div>';
+}
+
+/* ---------- goals ---------- */
+function vGoals(){
+  var h='<h1>'+esc(t("goals_title"))+'</h1><div class="card"><form class="row" data-form="addGoal"><input type="text" class="grow" name="title" placeholder="'+esc(t("goal_name"))+'" maxlength="100" aria-label="'+esc(t("goal_name"))+'"><button class="btn gold" type="submit">'+esc(t("add"))+'</button></form></div>';
+  if(!S.goals.length) return h+'<p class="empty">'+esc(t("no_goals"))+'</p>';
+  h+=S.goals.map(function(g){
+    return '<div class="card"><div class="item'+(g.done?" done":"")+'" style="border:0;padding:0 0 8px"><input type="checkbox" class="cb" data-ch="goalDone" data-id="'+g.id+'"'+(g.done?" checked":"")+' aria-label="'+esc(t("goal_done"))+'"><span class="t"><b>'+rich(g.title)+'</b></span><span class="acts"><button class="mini" data-act="editGoal" data-id="'+g.id+'" aria-label="'+esc(t("edit"))+'">✎</button><button class="mini" data-act="delGoal" data-id="'+g.id+'" aria-label="'+esc(t("del"))+'">🗑</button></span></div>'+
+      '<div class="row"><label class="muted" for="gp-'+g.id+'">'+esc(t("progress"))+'</label><input type="range" class="grow" id="gp-'+g.id+'" min="0" max="100" step="5" value="'+(g.progress||0)+'" data-ch="goalProg" data-id="'+g.id+'" style="accent-color:var(--gold)"><span class="num" id="gpv-'+g.id+'">'+(g.progress||0)+'%</span></div></div>';
+  }).join("");
+  return h;
+}
+
+/* ---------- habits ---------- */
+var HAB=[["water","💧","u_water",1,0,30],["sleep","🌙","u_sleep",0.5,0,16],["move","🚶","u_move",5,0,600]];
+function habVal(d,k){ var l=S.habits.log[d]; return l && typeof l[k]==="number" ? l[k] : 0; }
+function vHabits(){
+  var d=today(), h='<h1>'+esc(t("habits_title"))+'</h1><p class="note">'+esc(t("habits_note"))+'</p><div class="grid2">', hidden=[];
+  HAB.forEach(function(hb){
+    var k=hb[0], c=S.habits.cfg[k]; if(c.hidden){ hidden.push(hb); return; }
+    var v=habVal(d,k), pct=Math.min(100, c.target? v/c.target*100 : 0);
+    var hist=""; for(var i=6;i>=0;i--){ var dd=addDays(d,-i), vv=habVal(dd,k), pp=Math.min(100,c.target?vv/c.target*100:0); hist+='<div class="'+(pp>=100?"full":"")+'" style="height:'+Math.max(4,pp)+'%" title="'+dd+': '+vv+'"></div>'; }
+    h+='<div class="card"><h2>'+hb[1]+' '+esc(t(k==="move"?"move_h":k))+'</h2>'+
+      '<div class="stepper"><button class="btn" data-act="hab" data-k="'+k+'" data-n="-1" aria-label="−">−</button><span class="val num" id="hv-'+k+'">'+v+'</span><button class="btn" data-act="hab" data-k="'+k+'" data-n="1" aria-label="+">+</button><span class="muted">/ <span class="num">'+c.target+'</span> '+esc(t(hb[2]))+'</span></div>'+
+      '<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="muted" style="margin-top:8px">'+esc(t("last7"))+'</div><div class="hist">'+hist+'</div>'+
+      '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="habTarget" data-k="'+k+'">'+esc(t("edit_target"))+'</button><button class="btn sm ghost" data-act="habHide" data-k="'+k+'">'+esc(t("hide"))+'</button></div></div>';
+  });
+  h+='</div>';
+  if(hidden.length) h+='<div class="card"><h3>'+esc(t("hidden_habits"))+'</h3><div class="row">'+hidden.map(function(hb){ return '<button class="btn sm" data-act="habShow" data-k="'+hb[0]+'">'+hb[1]+' '+esc(t(hb[0]==="move"?"move_h":hb[0]))+' · '+esc(t("show"))+'</button>'; }).join("")+'</div></div>';
+  return h;
+}
+
+/* ---------- notes ---------- */
+function speechCtor(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+function vNotes(){
+  var SR=speechCtor();
+  var h='<h1>'+esc(t("notes_title"))+'</h1><div class="card"><form data-form="addNote"><textarea id="noteText" name="text" placeholder="'+esc(t("note_ph"))+'" maxlength="5000" aria-label="'+esc(t("note_ph"))+'"></textarea>'+
+   '<div class="row" style="margin-top:8px"><button class="btn gold" type="submit">'+esc(t("save"))+'</button>'+
+   (SR? '<button class="btn" type="button" data-act="voice" id="voiceBtn">🎙 '+esc(ui.voice?t("voice_stop"):t("voice"))+'</button><span class="muted" id="voiceState">'+(ui.voice?esc(t("listening")):"")+'</span>' : '')+
+   '</div>'+(SR?'':'<p class="muted">'+esc(t("voice_unsupported"))+'</p>')+'</form></div>';
+  if(!S.notes.length) return h+'<p class="empty">'+esc(t("no_notes"))+'</p>';
+  var sorted=S.notes.slice().sort(function(a,b){return b.updated-a.updated;});
+  h+=sorted.map(function(n){
+    return '<div class="card"><div style="white-space:pre-wrap;overflow-wrap:anywhere">'+rich(n.text)+'</div><div class="row" style="margin-top:8px"><span class="muted grow">'+esc(fmtDate(dstr(new Date(n.updated)),{day:"numeric",month:"short",year:"numeric"}))+'</span><button class="mini" data-act="editNote" data-id="'+n.id+'" aria-label="'+esc(t("edit"))+'">✎</button><button class="mini" data-act="delNote" data-id="'+n.id+'" aria-label="'+esc(t("del"))+'">🗑</button></div></div>';
+  }).join("");
+  return h;
+}
+function startVoice(){
+  var SR=speechCtor(); if(!SR) return;
+  try{
+    var r=new SR(); r.lang = S.settings.lang==="ar"?"ar-SA":"en-US"; r.interimResults=false; r.continuous=true;
+    r.onresult=function(ev){ var txt=""; for(var i=ev.resultIndex;i<ev.results.length;i++){ if(ev.results[i].isFinal) txt+=ev.results[i][0].transcript; } var ta=document.getElementById("noteText"); if(ta&&txt){ ta.value=(ta.value?ta.value+" ":"")+txt.trim(); } };
+    r.onerror=function(){ toast(t("voice_err")); stopVoice(); };
+    r.onend=function(){ ui.voice=null; updateVoiceBtn(); };
+    r.start(); ui.voice=r; updateVoiceBtn();
+  }catch(e){ toast(t("voice_err")); ui.voice=null; }
+}
+function stopVoice(){ if(ui.voice){ try{ui.voice.stop();}catch(e){} } ui.voice=null; updateVoiceBtn(); }
+function updateVoiceBtn(){ var b=document.getElementById("voiceBtn"), s=document.getElementById("voiceState"); if(b) b.textContent="🎙 "+(ui.voice?t("voice_stop"):t("voice")); if(s) s.textContent=ui.voice?t("listening"):""; }
+
+/* ---------- qudrat ---------- */
+function secLabel(s){ return t(s==="quant"?"sec_quant":s==="verbal"?"sec_verbal":"sec_mixed"); }
+function pool(sec){ return S.qudrat.questions.filter(function(q){ return sec==="mixed"||q.section===sec; }); }
+function vQudrat(){
+  var h='<h1>'+esc(t("q_title"))+'</h1><div class="tabs">'+["practice","bank","stats"].map(function(k){ var on=ui.qtab===k; return '<button class="chip'+(on?" on":"")+'" data-act="qtab" data-v="'+k+'" aria-pressed="'+on+'">'+esc(t("q_"+k))+'</button>'; }).join("")+'</div>';
+  if(ui.qtab==="bank") return h+vBank();
+  if(ui.qtab==="stats") return h+vStats();
+  if(ui.session) return h+vSession();
+  if(ui.result) return h+vResult();
+  var q=S.qudrat;
+  return h+'<p class="note">'+esc(t("samples_note"))+'</p><div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
+   '<div class="field"><label>'+esc(t("timer"))+'</label><div class="chips">'+[0,3,5,8].map(function(m){ var on=(m===0&&!q.timerOn)||(m>0&&q.timerOn&&q.timerMin===m); return '<button class="chip'+(on?" on":"")+'" data-act="qtimer" data-v="'+m+'" aria-pressed="'+on+'">'+(m===0?esc(t("timer_off")):'<span class="num">'+m+'</span> '+esc(t("minutes")))+'</button>'; }).join("")+'</div></div>'+
+   '<button class="btn gold" data-act="qstart" style="width:100%">'+esc(t("start_session"))+'</button></div>';
+}
+function startSession(ids, mode){
+  var sec=S.qudrat.section, qs;
+  if(ids){ qs=ids.filter(function(id){return byId(id,S.qudrat.questions);}); }
+  else { var p=pool(sec); if(p.length<1){ toast(t("not_enough")); return; } qs=shuffle(p).slice(0,5).map(function(q){return q.id;}); }
+  if(!qs.length){ toast(t("not_enough")); return; }
+  ui.result=null;
+  ui.session={qs:qs, idx:0, answers:{}, order:{}, mode:mode||"normal", section: ids?"mixed":sec, endsAt: S.qudrat.timerOn? Date.now()+S.qudrat.timerMin*60000 : null};
+  render();
+}
+function curQ(){ var s=ui.session; return byId(s.qs[s.idx], S.qudrat.questions); }
+function optOrder(q){ var s=ui.session; if(!s.order[q.id]) s.order[q.id]=shuffle([0,1,2,3]); return s.order[q.id]; }
+function vSession(){
+  var s=ui.session, q=curQ();
+  if(!q){ return finishSession(); }
+  var ord=optOrder(q);
+  return '<div class="card"><div class="row"><span class="grow muted">'+esc(t("q_of"))+' <span class="num">'+(s.idx+1)+'</span> '+esc(t("of"))+' <span class="num">'+s.qs.length+'</span> · '+esc(secLabel(q.section))+(q.sample?' · <span class="badge" style="color:var(--gold)">'+esc(t("sample"))+'</span>':'')+'</span>'+
+   (s.endsAt?'<span class="timer" aria-label="'+esc(t("time_left"))+'">⏱ <span class="num" id="qtime"></span></span>':'')+'</div>'+
+   '<div class="bar" style="margin:8px 0"><i style="width:'+(s.idx/s.qs.length*100)+'%"></i></div>'+
+   '<div class="qtext" dir="rtl">'+rich(q.text)+'</div><div class="opts" dir="rtl">'+ord.map(function(oi){ return '<button class="opt" data-act="qans" data-o="'+oi+'">'+rich(q.options[oi])+'</button>'; }).join("")+'</div>'+
+   '<div class="row" style="margin-top:12px"><button class="btn" data-act="qnew">↻ '+esc(t("new_q"))+'</button><button class="btn ghost" data-act="qend">'+esc(t("end_session"))+'</button></div></div>';
+}
+function finishSession(){
+  var s=ui.session; if(!s) return "";
+  var correct=0, wrong=[], detail=[];
+  s.qs.forEach(function(id){ var q=byId(id,S.qudrat.questions); if(!q) return; var a=s.answers[id]; var ok=a===q.answer; if(ok) correct++; else wrong.push(id); detail.push({id:id,ans:(a===undefined?null:a),ok:ok}); });
+  var rec={id:uid(), date:today(), ts:Date.now(), total:detail.length, correct:correct, wrongIds:wrong, mode:s.mode, section:s.section};
+  if(rec.total>0){ S.qudrat.sessions.push(rec); if(S.qudrat.sessions.length>500) S.qudrat.sessions=S.qudrat.sessions.slice(-500); save(); }
+  ui.result={rec:rec, detail:detail}; ui.session=null; stopTimer();
+  return vResult();
+}
+function vResult(){
+  var r=ui.result, rec=r.rec, pct=rec.total?Math.round(rec.correct/rec.total*100):0;
+  var h='<div class="card"><h2>'+esc(t("result"))+'</h2><div class="stats"><div class="stat"><b class="num">'+rec.correct+'/'+rec.total+'</b>'+esc(t("result"))+'</div><div class="stat"><b class="num">'+pct+'%</b>&nbsp;</div></div></div>';
+  var wr=r.detail.filter(function(d){return !d.ok;});
+  h+='<div class="card"><h2>'+esc(t("wrongs"))+'</h2>';
+  if(!wr.length) h+='<p class="ok">'+esc(t("all_right"))+'</p>';
+  wr.forEach(function(d){ var q=byId(d.id,S.qudrat.questions); if(!q) return;
+    h+='<div class="qcard" dir="rtl"><div class="qtext" style="font-size:1rem;margin:0 0 6px">'+rich(q.text)+'</div><div class="bad">✗ '+esc(t("your_ans"))+': '+(d.ans===null?esc(t("no_ans")):rich(q.options[d.ans]))+'</div><div class="ok">✓ '+esc(t("correct_ans"))+': '+rich(q.options[q.answer])+'</div>'+(q.explain?'<div class="muted" style="margin-top:4px">'+rich(q.explain)+'</div>':'')+'</div>';
+  });
+  h+='<div class="row" style="margin-top:8px">'+(wr.length?'<button class="btn gold" data-act="qretry">'+esc(t("retry_wrong"))+'</button>':'')+'<button class="btn" data-act="qagain">'+esc(t("new_session"))+'</button></div></div>';
+  return h;
+}
+var timerH=null;
+function stopTimer(){ if(timerH){ clearInterval(timerH); timerH=null; } }
+function tickTimer(){
+  stopTimer();
+  var s=ui.session; if(!s||!s.endsAt) return;
+  function upd(){
+    var left=Math.max(0, s.endsAt-Date.now()), el=document.getElementById("qtime");
+    if(el){ var sec=Math.ceil(left/1000); el.textContent=Math.floor(sec/60)+":"+pad(sec%60); }
+    if(left<=0 && ui.session===s){ stopTimer(); finishSession(); render(); }
+  }
+  upd(); timerH=setInterval(upd,500);
+}
+function vBank(){
+  var sec=ui.qsec;
+  var list=S.qudrat.questions.filter(function(q){return sec==="all"||q.section===sec;});
+  var h='<p class="note">'+esc(t("samples_note"))+'</p><div class="row" style="margin-bottom:10px"><div class="chips grow">'+["all","quant","verbal"].map(function(s){ var on=sec===s; return '<button class="chip'+(on?" on":"")+'" data-act="qbsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(s==="all"?t("all"):secLabel(s))+'</button>'; }).join("")+'</div><button class="btn gold" data-act="addQ">＋ '+esc(t("add_q"))+'</button></div>';
+  h+='<p class="muted">'+esc(t("q_count"))+': <span class="num">'+list.length+'</span></p>';
+  h+=list.map(function(q){
+    return '<div class="qcard" data-id="'+q.id+'"><div class="row"><span class="badge c-'+(q.section==="quant"?"study":"appt")+'">'+esc(secLabel(q.section))+'</span>'+(q.sample?'<span class="badge" style="color:var(--gold)">'+esc(t("sample"))+'</span>':'')+'<span class="grow"></span><button class="mini" data-act="editQ" data-id="'+q.id+'" aria-label="'+esc(t("edit"))+'">✎</button><button class="mini" data-act="delQ" data-id="'+q.id+'" aria-label="'+esc(t("del"))+'">🗑</button></div>'+
+      '<div dir="rtl" style="margin-top:6px"><b>'+rich(q.text)+'</b><div class="muted">'+q.options.map(function(o,i){ return (i===q.answer?'<span class="ok">✓ ':'<span>')+rich(o)+'</span>'; }).join(" · ")+'</div></div></div>';
+  }).join("");
+  return h;
+}
+function qStats(){
+  var ss=S.qudrat.sessions, days={};
+  ss.forEach(function(s){ days[s.date]=1; });
+  var streak=0, d=today(); if(!days[d]) d=addDays(d,-1);
+  while(days[d]){ streak++; d=addDays(d,-1); }
+  var ws=weekStart(today()), we=addDays(ws,6), wk=0;
+  ss.forEach(function(s){ if(s.date>=ws && s.date<=we) wk+=s.correct; });
+  var best=null; ss.forEach(function(s){ if(!s.total) return; var p=s.correct/s.total; if(!best || p>best.p || (p===best.p && s.correct>best.c)) best={p:p,c:s.correct,t:s.total}; });
+  return {streak:streak, week:wk, best:best, count:ss.length};
+}
+function vStats(){
+  var st=qStats(), ss=S.qudrat.sessions;
+  var h='<div class="stats"><div class="stat"><b class="num">'+st.streak+'</b>'+esc(t("streak"))+' ('+esc(t("day_u"))+')</div><div class="stat"><b class="num">'+st.week+'</b>'+esc(t("week_correct"))+'</div><div class="stat"><b class="num">'+(st.best?st.best.c+'/'+st.best.t:'—')+'</b>'+esc(t("best"))+(st.best?' <span class="num">('+Math.round(st.best.p*100)+'%)</span>':'')+'</div><div class="stat"><b class="num">'+st.count+'</b>'+esc(t("sessions"))+'</div></div>';
+  h+='<div class="card" style="margin-top:14px"><h2>'+esc(t("last_sessions"))+'</h2>';
+  if(!ss.length) h+='<p class="empty">'+esc(t("none_yet"))+'</p>';
+  else h+='<ul class="list">'+ss.slice(-10).reverse().map(function(s){ return '<li class="item"><span class="t">'+esc(fmtDate(s.date,{day:"numeric",month:"short"}))+' · '+esc(secLabel(s.section))+(s.mode==="wrong"?' · ↻':'')+'</span><span class="num">'+s.correct+'/'+s.total+'</span></li>'; }).join("")+'</ul>';
+  var last=ss[ss.length-1];
+  if(last && last.wrongIds && last.wrongIds.filter(function(id){return byId(id,S.qudrat.questions);}).length) h+='<button class="btn gold" data-act="qretryLast" style="margin-top:10px">'+esc(t("retry_wrong"))+'</button>';
+  return h+'</div>';
+}
+
+/* ---------- settings ---------- */
+function vSettings(){
+  var st=S.settings;
+  return '<h1>'+esc(t("settings_title"))+'</h1>'+
+  '<div class="card"><h2>'+esc(t("my_day"))+'</h2><div class="grid2"><div class="field"><label for="setStart">'+esc(t("day_start"))+'</label><input type="time" id="setStart" data-ch="setStart" value="'+esc(st.dayStart)+'"></div><div class="field"><label for="setEnd">'+esc(t("day_end"))+'</label><input type="time" id="setEnd" data-ch="setEnd" value="'+esc(st.dayEnd)+'"></div></div><div class="field"><label>'+esc(t("setup_study"))+'</label>'+daysPicker("setdays",st.studyDays)+'</div></div>'+
+  '<div class="card"><h2>'+esc(t("appearance"))+'</h2><div class="row"><button class="chip'+(st.theme==="dark"?" on":"")+'" data-act="setTheme" data-v="dark">'+esc(t("theme_dark"))+'</button><button class="chip'+(st.theme==="light"?" on":"")+'" data-act="setTheme" data-v="light">'+esc(t("theme_light"))+'</button><span class="grow"></span><button class="chip'+(st.lang==="ar"?" on":"")+'" data-act="setLang" data-v="ar">العربية</button><button class="chip'+(st.lang==="en"?" on":"")+'" data-act="setLang" data-v="en">English</button></div></div>'+
+  '<div class="card"><h2>'+esc(t("data"))+'</h2><p class="note">🔒 '+esc(t("data_note"))+'</p><div class="row"><button class="btn" data-act="export">⬇ '+esc(t("export"))+'</button><button class="btn" data-act="import">⬆ '+esc(t("import"))+'</button></div><div class="row" style="margin-top:10px"><button class="btn ghost" data-act="rerun">'+esc(t("rerun"))+'</button><button class="btn danger" data-act="clear">'+esc(t("clear"))+'</button></div></div>';
+}
+
+/* ---------- modal ---------- */
+function openModal(html){ var m=document.getElementById("modal"); document.getElementById("sheet").innerHTML=html; m.classList.add("open"); var f=m.querySelector("input,textarea,select,button"); if(f) try{f.focus();}catch(e){} }
+function closeModal(){ document.getElementById("modal").classList.remove("open"); document.getElementById("sheet").innerHTML=""; }
+function confirmBox(msg, yes, cb, danger){
+  ui.confirmCb=cb;
+  openModal('<p style="font-size:1.05rem">'+esc(msg)+'</p><div class="row"><button class="btn '+(danger?"danger":"gold")+'" data-act="confirmYes">'+esc(yes)+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button></div>');
+}
+function taskForm(x, date){
+  x = x || {title:"",date:date||today(),time:"",cat:"study"};
+  openModal('<h2>'+esc(x.id?t("edit_task"):t("new_task"))+'</h2><form data-form="taskModal" data-id="'+(x.id||"")+'">'+
+   '<div class="field"><label for="mTitle">'+esc(t("task_title"))+'</label><input type="text" id="mTitle" name="title" value="'+esc(x.title)+'" maxlength="140"></div>'+
+   '<div class="grid2"><div class="field"><label for="mDate">'+esc(t("date"))+'</label><input type="date" id="mDate" name="date" value="'+esc(x.date)+'"></div><div class="field"><label for="mTime">'+esc(t("time"))+'</label><input type="time" id="mTime" name="time" value="'+esc(x.time||"")+'"></div></div>'+
+   '<div class="field"><label for="mCat">'+esc(t("category"))+'</label><select id="mCat" name="cat">'+catOptions(x.cat)+'</select></div>'+
+   '<div class="row"><button class="btn gold" type="submit">'+esc(t("save"))+'</button><button class="btn ghost" type="button" data-act="closeModal">'+esc(t("cancel"))+'</button></div></form>');
+}
+function moveForm(x){
+  var ws=weekStart(x.date), L=S.settings.lang, btns="";
+  for(var i=0;i<7;i++){ var d=addDays(ws,i); btns+='<button class="chip'+(d===x.date?" on":"")+'" data-act="moveTo" data-id="'+x.id+'" data-date="'+d+'">'+esc(DAYS[L][i])+'</button>'; }
+  openModal('<h2>'+esc(t("move_to"))+'</h2><p><b>'+rich(x.title)+'</b></p><div class="chips" style="margin-bottom:12px">'+btns+'</div><div class="row"><input type="date" class="grow" id="moveDate" value="'+esc(x.date)+'" aria-label="'+esc(t("date"))+'"><button class="btn gold" data-act="moveToInput" data-id="'+x.id+'">'+esc(t("move"))+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button></div>');
+}
+function qForm(q){
+  q = q || {text:"",options:["","","",""],answer:0,section:S.qudrat.section==="verbal"?"verbal":"quant",explain:""};
+  var opts=""; for(var i=0;i<4;i++){ opts+='<div class="row" style="margin-bottom:6px"><input type="radio" name="answer" value="'+i+'" id="qa'+i+'"'+(q.answer===i?" checked":"")+' class="cb" aria-label="'+esc(t("correct"))+' '+(i+1)+'"><input type="text" class="grow" name="o'+i+'" value="'+esc(q.options[i])+'" placeholder="'+esc(t("option"))+' '+(i+1)+'" maxlength="200"></div>'; }
+  openModal('<h2>'+esc(q.id?t("edit_q"):t("add_q"))+'</h2><form data-form="qModal" data-id="'+(q.id||"")+'">'+
+   '<div class="field"><label>'+esc(t("section"))+'</label><select name="section"><option value="quant"'+(q.section==="quant"?" selected":"")+'>'+esc(t("sec_quant"))+'</option><option value="verbal"'+(q.section==="verbal"?" selected":"")+'>'+esc(t("sec_verbal"))+'</option></select></div>'+
+   '<div class="field"><label for="qText">'+esc(t("q_text"))+'</label><textarea id="qText" name="text" dir="rtl" maxlength="600">'+esc(q.text)+'</textarea><p class="muted">'+esc(t("math_hint"))+'</p></div>'+
+   '<div class="field"><label>'+esc(t("option"))+' · '+esc(t("correct"))+' ◉</label>'+opts+'</div>'+
+   '<div class="field"><label for="qExp">'+esc(t("explain"))+'</label><input type="text" id="qExp" name="explain" dir="rtl" value="'+esc(q.explain||"")+'" maxlength="300"></div>'+
+   '<div class="row"><button class="btn gold" type="submit">'+esc(t("save"))+'</button><button class="btn ghost" type="button" data-act="closeModal">'+esc(t("cancel"))+'</button></div></form>');
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", function(e){
+  var el=e.target.closest("[data-act]"); if(!el) return;
+  if(e.target===document.getElementById("modal")) { closeModal(); return; }
+  var a=el.getAttribute("data-act"), id=el.getAttribute("data-id"), v=el.getAttribute("data-v");
+  switch(a){
+  case "go": ui.page=el.getAttribute("data-page"); if(ui.page!=="qudrat") stopTimer(); if(ui.voice) stopVoice(); ui.assistant=null; render(); var m=document.getElementById("view"); try{m.focus({preventScroll:true}); window.scrollTo(0,0);}catch(x){} break;
+  case "lang": if(!S.settings.setupDone) keepSetupFields(); S.settings.lang = S.settings.lang==="ar"?"en":"ar"; save(); render(); break;
+  case "theme": S.settings.theme = S.settings.theme==="dark"?"light":"dark"; save(); render(); break;
+  case "setLang": S.settings.lang=v; save(); render(); break;
+  case "setTheme": S.settings.theme=v; save(); render(); break;
+  case "sgoal": var i=ui.setupGoals.indexOf(v); if(i>=0) ui.setupGoals.splice(i,1); else ui.setupGoals.push(v); el.classList.toggle("on"); el.setAttribute("aria-pressed", i<0); break;
+  case "sgoalAdd": var c=document.getElementById("sgCustom"), val=(c.value||"").trim(); if(val && ui.setupGoals.indexOf(val)<0){ ui.setupGoals.push(val); keepSetupFields(); render(); } break;
+  case "dayToggle": el.classList.toggle("on"); el.setAttribute("aria-pressed", el.classList.contains("on")); if(el.closest('[data-group="setdays"]')){ S.settings.studyDays=readDays("setdays"); save(); toast(t("saved")); } break;
+  case "setupDone": finishSetup(false); break;
+  case "setupSkip": finishSetup(true); break;
+  case "dayNav": ui.day=addDays(ui.day||today(), +el.getAttribute("data-n")); ui.assistant=null; render(); break;
+  case "dayToday": ui.day=null; ui.assistant=null; render(); break;
+  case "weekNav": ui.weekRef=addDays(ui.weekRef||today(), +el.getAttribute("data-n")); render(); break;
+  case "weekToday": ui.weekRef=null; render(); break;
+  case "filter": ui.filter=v; render(); break;
+  case "addOnDay": taskForm(null, el.getAttribute("data-date")); break;
+  case "editTask": var x=byId(id,S.tasks); if(x) taskForm(x); break;
+  case "delTask": confirmBox(t("confirm_del"), t("del"), function(){ S.tasks=S.tasks.filter(function(x){return x.id!==id;}); save(); toast(t("deleted")); render(); }, true); break;
+  case "moveTask": var mx=byId(id,S.tasks); if(mx) moveForm(mx); break;
+  case "moveTo": doMove(id, el.getAttribute("data-date")); break;
+  case "moveToInput": var md=document.getElementById("moveDate").value; if(md) doMove(id, md); break;
+  case "closeModal": closeModal(); break;
+  case "confirmYes": var cb=ui.confirmCb; ui.confirmCb=null; closeModal(); if(cb) cb(); break;
+  case "arrange": var d=ui.day||today(), plan=arrangeDay(d); ui.assistant = plan? {type:"arrange",plan:plan,date:d} : {type:"empty"}; document.getElementById("assistOut").innerHTML=assistantOut(); break;
+  case "applyArrange": if(ui.assistant&&ui.assistant.plan){ ui.assistant.plan.forEach(function(p){ if(p.rest) return; var x=byId(p.id,S.tasks); if(x&&!x.time) x.time=p.time; }); save(); ui.assistant=null; toast(t("saved")); render(); } break;
+  case "splitPick":
+    var dd=ui.day||today(), cand=tasksOn(dd).filter(function(x){return !x.done;});
+    if(!cand.length){ ui.assistant={type:"empty"}; document.getElementById("assistOut").innerHTML='<p class="empty">'+esc(t("no_tasks"))+'</p>'; break; }
+    openModal('<h2>'+esc(t("pick_task"))+'</h2><ul class="list">'+cand.map(function(x){ return '<li class="item"><button class="btn" style="width:100%;text-align:start" data-act="splitDo" data-id="'+x.id+'">'+rich(x.title)+'</button></li>'; }).join("")+'</ul><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button>'); break;
+  case "splitDo": var sx=byId(id,S.tasks); closeModal(); if(sx){ ui.assistant={type:"split",id:sx.id,steps:(SPLIT[sx.cat]||SPLIT.study)[S.settings.lang]}; document.getElementById("assistOut").innerHTML=assistantOut(); } break;
+  case "applySplit": var ax=ui.assistant&&byId(ui.assistant.id,S.tasks); if(ax){ ui.assistant.steps.forEach(function(s,i){ S.tasks.push({id:uid(),title:(i+1)+". "+s+" — "+ax.title,date:ax.date,time:"",cat:ax.cat,done:false}); }); save(); ui.assistant=null; toast(t("saved")); render(); } break;
+  case "editGoal": var g=byId(id,S.goals); if(g) openModal('<h2>'+esc(t("edit"))+'</h2><form data-form="goalModal" data-id="'+g.id+'"><div class="field"><input type="text" name="title" value="'+esc(g.title)+'" maxlength="100" aria-label="'+esc(t("goal_name"))+'"></div><div class="row"><button class="btn gold" type="submit">'+esc(t("save"))+'</button><button class="btn ghost" type="button" data-act="closeModal">'+esc(t("cancel"))+'</button></div></form>'); break;
+  case "delGoal": confirmBox(t("confirm_del"), t("del"), function(){ S.goals=S.goals.filter(function(x){return x.id!==id;}); save(); toast(t("deleted")); render(); }, true); break;
+  case "hab": habAdj(el.getAttribute("data-k"), +el.getAttribute("data-n")); break;
+  case "habTarget": var k=el.getAttribute("data-k"); openModal('<h2>'+esc(t("edit_target"))+'</h2><form data-form="habModal" data-k="'+k+'"><div class="field"><input type="number" name="target" min="1" max="1000" step="'+(k==="sleep"?"0.5":"1")+'" value="'+S.habits.cfg[k].target+'" aria-label="'+esc(t("target"))+'"></div><div class="row"><button class="btn gold" type="submit">'+esc(t("save"))+'</button><button class="btn ghost" type="button" data-act="closeModal">'+esc(t("cancel"))+'</button></div></form>'); break;
+  case "habHide": S.habits.cfg[el.getAttribute("data-k")].hidden=true; save(); render(); break;
+  case "habShow": S.habits.cfg[el.getAttribute("data-k")].hidden=false; save(); render(); break;
+  case "voice": if(ui.voice){ stopVoice(); } else { ui.confirmCb=startVoice; openModal('<h2>'+esc(t("voice_consent_title"))+'</h2><p>'+esc(t("voice_consent"))+'</p><div class="row"><button class="btn gold" data-act="confirmYes">'+esc(t("voice_ok"))+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button></div>'); } break;
+  case "editNote": var n=byId(id,S.notes); if(n) openModal('<h2>'+esc(t("edit"))+'</h2><form data-form="noteModal" data-id="'+n.id+'"><textarea name="text" maxlength="5000" aria-label="'+esc(t("note_ph"))+'">'+esc(n.text)+'</textarea><div class="row" style="margin-top:8px"><button class="btn gold" type="submit">'+esc(t("save"))+'</button><button class="btn ghost" type="button" data-act="closeModal">'+esc(t("cancel"))+'</button></div></form>'); break;
+  case "delNote": confirmBox(t("confirm_del"), t("del"), function(){ S.notes=S.notes.filter(function(x){return x.id!==id;}); save(); toast(t("deleted")); render(); }, true); break;
+  case "qtab": ui.qtab=v; if(v!=="practice") stopTimer(); render(); break;
+  case "qsec": S.qudrat.section=v; save(); render(); break;
+  case "qtimer": var mm=+v; S.qudrat.timerOn=mm>0; if(mm>0) S.qudrat.timerMin=mm; save(); render(); break;
+  case "qstart": startSession(null,"normal"); break;
+  case "qans": var s=ui.session; if(!s) break; var q=curQ(); s.answers[q.id]=+el.getAttribute("data-o"); s.idx++; if(s.idx>=s.qs.length){ finishSession(); } render(); break;
+  case "qnew": qNew(); break;
+  case "qend": finishSession(); render(); break;
+  case "qretry": if(ui.result) startSession(ui.result.rec.wrongIds,"wrong"); break;
+  case "qretryLast": var last=S.qudrat.sessions[S.qudrat.sessions.length-1]; if(last){ ui.qtab="practice"; startSession(last.wrongIds,"wrong"); } break;
+  case "qagain": ui.result=null; render(); break;
+  case "qbsec": ui.qsec=v; render(); break;
+  case "addQ": qForm(null); break;
+  case "editQ": var qq=byId(id,S.qudrat.questions); if(qq) qForm(qq); break;
+  case "delQ": confirmBox(t("confirm_del"), t("del"), function(){ S.qudrat.questions=S.qudrat.questions.filter(function(x){return x.id!==id;}); save(); toast(t("deleted")); render(); }, true); break;
+  case "export": doExport(); break;
+  case "dlBackup": downloadBackup(); break;
+  case "copyBackup": copyBackup(); break;
+  case "import": importDialog(); break;
+  case "pickFile": document.getElementById("importFile").click(); break;
+  case "importPasted": var it=document.getElementById("importText"); if(it&&it.value.trim()) importText(it.value); break;
+  case "clear": confirmBox(t("clear_q"), t("clear_yes"), function(){ try{localStorage.removeItem(KEY);}catch(x){} S=defaults(); ui.page="today"; ui.session=null; ui.result=null; stopTimer(); save(); toast(t("cleared")); render(); }, true); break;
+  case "rerun": S.settings.setupDone=false; ui.setupGoals=null; save(); render(); break;
+  }
+});
+document.getElementById("modal").addEventListener("click", function(e){ if(e.target===this) closeModal(); });
+document.addEventListener("keydown", function(e){ if(e.key==="Escape" && document.getElementById("modal").classList.contains("open")) closeModal(); });
+function keepSetupFields(){ var a=document.getElementById("sStart"), b=document.getElementById("sEnd"); if(a) S.settings.dayStart=a.value||S.settings.dayStart; if(b) S.settings.dayEnd=b.value||S.settings.dayEnd; S.settings.studyDays=readDays("sdays"); }
+function doMove(id,date){ var x=byId(id,S.tasks); if(!x) return; x.date=date; save(); closeModal(); toast(t("moved")); render(); }
+function habAdj(k,dir){
+  var d=today(), step=HAB.filter(function(h){return h[0]===k;})[0][3], max=HAB.filter(function(h){return h[0]===k;})[0][5];
+  if(!S.habits.log[d]) S.habits.log[d]={};
+  var v=habVal(d,k)+dir*step; v=Math.max(0,Math.min(max,Math.round(v*10)/10));
+  S.habits.log[d][k]=v; save(); render();
+}
+function qNew(){
+  var s=ui.session; if(!s) return;
+  var cur=curQ(), p=(s.mode==="wrong"?pool("mixed"):pool(s.section)).filter(function(q){ return s.qs.indexOf(q.id)<0; });
+  if(s.mode==="wrong") p=p.filter(function(q){return q.section===cur.section;});
+  if(!p.length){ toast(t("no_more_new")); return; }
+  var nq=p[Math.floor(Math.random()*p.length)];
+  s.qs[s.idx]=nq.id; render();
+}
+document.addEventListener("change", function(e){
+  var el=e.target, a=el.getAttribute && el.getAttribute("data-ch"); if(!a) return;
+  var id=el.getAttribute("data-id");
+  switch(a){
+  case "taskDone": var x=byId(id,S.tasks); if(x){ x.done=el.checked; save(); render(); } break;
+  case "prioDone": case "prioText":
+    var d=ui.day||today(), p=getPrios(d), i=+el.getAttribute("data-i");
+    if(a==="prioDone") p[i].done=el.checked; else p[i].text=el.value.slice(0,120);
+    S.priorities[d]=p; save(); break;
+  case "goalDone": var g=byId(id,S.goals); if(g){ g.done=el.checked; if(g.done) g.progress=100; save(); render(); } break;
+  case "goalProg": var gg=byId(id,S.goals); if(gg){ gg.progress=+el.value; gg.done=gg.progress>=100; save(); render(); } break;
+  case "setStart": if(el.value){ S.settings.dayStart=el.value; save(); toast(t("saved")); } break;
+  case "setEnd": if(el.value){ S.settings.dayEnd=el.value; save(); toast(t("saved")); } break;
+  }
+});
+document.addEventListener("input", function(e){
+  var el=e.target; if(el.getAttribute && el.getAttribute("data-ch")==="goalProg"){ var s=document.getElementById("gpv-"+el.getAttribute("data-id")); if(s) s.textContent=el.value+"%"; }
+});
+document.addEventListener("submit", function(e){
+  var f=e.target, kind=f.getAttribute("data-form"); if(!kind) return; e.preventDefault();
+  var fd=function(n){ var el=f.elements[n]; return el? String(el.value||"") : ""; };
+  switch(kind){
+  case "addTask":
+    var title=fd("title").trim(); if(!title){ toast(t("required")); return; }
+    S.tasks.push({id:uid(),title:title,date:ui.day||today(),time:fd("time"),cat:fd("cat")||"study",done:false}); save(); render(); toast(t("saved"));
+    var inp=document.querySelector('[data-form="addTask"] [name="title"]'); if(inp) try{inp.focus();}catch(x){} break;
+  case "taskModal":
+    var tt=fd("title").trim(); if(!tt){ toast(t("required")); return; }
+    var id=f.getAttribute("data-id"), x=id?byId(id,S.tasks):null, date=fd("date")||today();
+    if(x){ x.title=tt; x.date=date; x.time=fd("time"); x.cat=fd("cat"); } else S.tasks.push({id:uid(),title:tt,date:date,time:fd("time"),cat:fd("cat")||"study",done:false});
+    save(); closeModal(); toast(t("saved")); render(); break;
+  case "addGoal": var gt=fd("title").trim(); if(!gt){ toast(t("required")); return; } S.goals.push({id:uid(),title:gt,progress:0,done:false}); save(); render(); toast(t("saved")); break;
+  case "goalModal": var g=byId(f.getAttribute("data-id"),S.goals), gt2=fd("title").trim(); if(g&&gt2){ g.title=gt2; save(); } closeModal(); render(); break;
+  case "habModal": var k=f.getAttribute("data-k"), tv=parseFloat(fd("target")); if(tv>0){ S.habits.cfg[k].target=Math.min(1000,tv); save(); toast(t("saved")); } closeModal(); render(); break;
+  case "addNote": var nt=fd("text").trim(); if(!nt){ toast(t("required")); return; } if(ui.voice) stopVoice(); var now=Date.now(); S.notes.push({id:uid(),text:nt,created:now,updated:now}); save(); render(); toast(t("saved")); break;
+  case "noteModal": var n=byId(f.getAttribute("data-id"),S.notes), nt2=fd("text").trim(); if(n&&nt2){ n.text=nt2; n.updated=Date.now(); save(); toast(t("saved")); } closeModal(); render(); break;
+  case "qModal":
+    var qt=fd("text").trim(), opts=[fd("o0").trim(),fd("o1").trim(),fd("o2").trim(),fd("o3").trim()];
+    if(!qt || opts.some(function(o){return !o;})){ toast(t("fill_all")); return; }
+    var ansEl=f.querySelector('input[name="answer"]:checked'), ans=ansEl?+ansEl.value:0;
+    var qid=f.getAttribute("data-id"), q=qid?byId(qid,S.qudrat.questions):null, sec=fd("section")==="verbal"?"verbal":"quant";
+    if(q){ q.text=qt; q.options=opts; q.answer=ans; q.section=sec; q.explain=fd("explain").trim(); }
+    else S.qudrat.questions.push({id:uid(),sample:false,section:sec,text:qt,options:opts,answer:ans,explain:fd("explain").trim()});
+    save(); closeModal(); toast(t("saved")); render(); break;
+  }
+});
+
+/* ---------- backup ---------- */
+function doExport(){
+  var data=JSON.stringify(S,null,2);
+  ui.exportData=data;
+  openModal('<h2>'+esc(t("export"))+'</h2><p class="muted">'+esc(t("export_how"))+'</p><div class="row" style="margin-bottom:10px"><button class="btn gold" data-act="dlBackup">⬇ '+esc(t("download_file"))+'</button><button class="btn" data-act="copyBackup">⧉ '+esc(t("copy_text"))+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("close"))+'</button></div><textarea id="exportText" readonly dir="ltr" style="min-height:140px;font-size:.75rem">'+esc(data)+'</textarea>');
+}
+function downloadBackup(){
+  var name="makhatati-2027-backup-"+today()+".json";
+  try{
+    var blob=new Blob([ui.exportData||JSON.stringify(S)],{type:"application/json"}), url=URL.createObjectURL(blob), a=document.createElement("a");
+    a.href=url; a.download=name; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); },1000);
+    toast(t("exported"));
+  }catch(e){ toast(t("copy_instead")); }
+}
+function copyBackup(){
+  var ta=document.getElementById("exportText"); if(!ta) return;
+  function fallback(){ try{ ta.select(); ta.setSelectionRange(0, ta.value.length); var okc=document.execCommand && document.execCommand("copy"); toast(okc?t("copied"):t("copy_manual")); }catch(e){ toast(t("copy_manual")); } }
+  try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){toast(t("copied"));}, fallback); } else fallback(); }catch(e){ fallback(); }
+}
+function importDialog(){
+  openModal('<h2>'+esc(t("import"))+'</h2><p class="muted">'+esc(t("import_how"))+'</p><button class="btn gold" data-act="pickFile" style="margin-bottom:10px">📄 '+esc(t("choose_file"))+'</button><textarea id="importText" dir="ltr" placeholder="{ … }" style="min-height:120px;font-size:.75rem" aria-label="JSON"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="importPasted">'+esc(t("import_pasted"))+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button></div>');
+}
+document.getElementById("importFile").addEventListener("change", function(){
+  var file=this.files&&this.files[0]; this.value=""; if(!file) return;
+  var rd=new FileReader();
+  rd.onload=function(){ importText(String(rd.result)); };
+  rd.readAsText(file);
+});
+function importText(txt){
+  var obj; try{ obj=JSON.parse(txt); }catch(e){ obj=null; }
+  if(!obj || obj.app!=="makhatati2027" || !obj.settings){ toast(t("import_bad")); return false; }
+  confirmBox(t("import_q"), t("import_yes"), function(){ S=normalize(obj); S.settings.setupDone=true; save(); ui.session=null; ui.result=null; ui.page="today"; toast(t("imported")); render(); }, false);
+  return true;
+}
+
+/* ---------- start ---------- */
+load(); render();
+window.__makhatati = {state:function(){return S;}, importText:importText, key:KEY};
+})();
+</script>
+</body>
+</html>

@@ -124,7 +124,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 </head>
 <body>
 <header class="top">
-  <div class="brand" id="brand">مخططي <span class="num">2027</span><small id="brandSub"></small></div>
+  <div class="brand" id="brand">مخططي <span class="num" dir="ltr">2027</span><small id="brandSub"></small></div>
   <button class="iconbtn" id="langBtn" data-act="lang" aria-label="language">EN</button>
   <button class="iconbtn" id="themeBtn" data-act="theme" aria-label="theme">☾</button>
 </header>
@@ -331,10 +331,10 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ t
 /* ---------- helpers ---------- */
 function t(k){ return (T[S.settings.lang]||T.ar)[k] || T.ar[k] || k; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&apos;"); }
-function isoNums(html){ return html.replace(/[(\d][\d\s+\-−×÷*\/=().,%²³^]*[\d)%²³]|\d/g, function(m){ return '<span class="num">'+m+'</span>'; }); }
+function isoNums(html){ return html.replace(/[(\d][\d\s+\-−×÷*\/=().,%²³^]*[\d)%²³]|\d/g, function(m){ return '<span class="num" dir="ltr">'+m+'</span>'; }); }
 function rich(text){
   var parts = String(text==null?"":text).split(/\[\[|\]\]/), out="";
-  for(var i=0;i<parts.length;i++){ out += (i%2===1) ? '<span class="num">'+esc(parts[i]).replace(/[\u0600-\u06FF]+/g,function(w){return '<bdi>'+w+'</bdi>';})+'</span>' : isoNums(esc(parts[i])); }
+  for(var i=0;i<parts.length;i++){ out += (i%2===1) ? '<span class="num" dir="ltr">'+esc(parts[i]).replace(/[\u0600-\u06FF]+/g,function(w){return '<bdi>'+w+'</bdi>';})+'</span>' : isoNums(esc(parts[i])); }
   return out;
 }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
@@ -355,7 +355,7 @@ function fmtTime(hm){
   var m=toMin(hm), h=Math.floor(m/60), mi=m%60, ap;
   if(S.settings.lang==="ar"){ ap = h<12?"ص":"م"; } else { ap = h<12?"AM":"PM"; }
   var h12 = h%12===0?12:h%12;
-  return '<span class="num">'+h12+":"+pad(mi)+'</span> '+ap;
+  return '<span class="num" dir="ltr">'+h12+":"+pad(mi)+'</span> '+ap;
 }
 function catLabel(c){ return t("cat_"+c); }
 function toast(msg){ var el=document.getElementById("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(function(){el.classList.remove("show");},1800); }
@@ -374,7 +374,7 @@ function applyShell(){
   document.documentElement.setAttribute("data-theme", S.settings.theme);
   var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content = S.settings.theme==="dark"?"#0c162b":"#f5f3ee";
   document.title = L==="ar"?"مخططي ٢٠٢٧":"Makhatati 2027";
-  document.getElementById("brand").innerHTML = (L==="ar"?"مخططي ":"Makhatati ")+'<span class="num">2027</span><small>'+esc(t("sub"))+' · '+esc(t("offline"))+'</small>';
+  document.getElementById("brand").innerHTML = (L==="ar"?"مخططي ":"Makhatati ")+'<span class="num" dir="ltr">2027</span><small>'+esc(t("sub"))+' · '+esc(t("offline"))+'</small>';
   var lb=document.getElementById("langBtn"); lb.textContent = L==="ar"?"EN":"ع"; lb.setAttribute("aria-label", L==="ar"?"Switch to English":"التبديل للعربية");
   var tb=document.getElementById("themeBtn"); tb.textContent = S.settings.theme==="dark"?"☀":"☾"; tb.setAttribute("aria-label", S.settings.theme==="dark"?t("theme_light"):t("theme_dark"));
   var html = PAGES.map(function(p){ return '<button class="navbtn'+(ui.page===p[0]?" on":"")+'" data-act="go" data-page="'+p[0]+'"'+(ui.page===p[0]?' aria-current="page"':'')+'><span class="ic" aria-hidden="true">'+p[1]+'</span><span>'+esc(t("nav_"+p[0]))+'</span></button>'; }).join("");
@@ -554,7 +554,7 @@ function vHabits(){
     var v=habVal(d,k), pct=Math.min(100, c.target? v/c.target*100 : 0);
     var hist=""; for(var i=6;i>=0;i--){ var dd=addDays(d,-i), vv=habVal(dd,k), pp=Math.min(100,c.target?vv/c.target*100:0); hist+='<div class="'+(pp>=100?"full":"")+'" style="height:'+Math.max(4,pp)+'%" title="'+dd+': '+vv+'"></div>'; }
     h+='<div class="card"><h2>'+hb[1]+' '+esc(t(k==="move"?"move_h":k))+'</h2>'+
-      '<div class="stepper"><button class="btn" data-act="hab" data-k="'+k+'" data-n="-1" aria-label="−">−</button><span class="val num" id="hv-'+k+'">'+v+'</span><button class="btn" data-act="hab" data-k="'+k+'" data-n="1" aria-label="+">+</button><span class="muted">/ <span class="num">'+c.target+'</span> '+esc(t(hb[2]))+'</span></div>'+
+      '<div class="stepper"><button class="btn" data-act="hab" data-k="'+k+'" data-n="-1" aria-label="−">−</button><span class="val num" id="hv-'+k+'">'+v+'</span><button class="btn" data-act="hab" data-k="'+k+'" data-n="1" aria-label="+">+</button><span class="muted">/ <span class="num" dir="ltr">'+c.target+'</span> '+esc(t(hb[2]))+'</span></div>'+
       '<div class="bar" style="margin-top:10px"><i style="width:'+pct+'%"></i></div>'+
       '<div class="muted" style="margin-top:8px">'+esc(t("last7"))+'</div><div class="hist">'+hist+'</div>'+
       '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="habTarget" data-k="'+k+'">'+esc(t("edit_target"))+'</button><button class="btn sm ghost" data-act="habHide" data-k="'+k+'">'+esc(t("hide"))+'</button></div></div>';
@@ -607,8 +607,8 @@ function vQudrat(){
   if(ui.result) return h+vResult();
   var q=S.qudrat;
   var lc=lockedCount();
-  return h+'<p class="note">'+esc(t("samples_note"))+'</p>'+(lc?'<p class="muted">🔒 <span class="num">'+lc+'</span> '+esc(t("locked_note"))+'</p>':'')+'<div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
-   '<div class="field"><label>'+esc(t("timer"))+'</label><div class="chips">'+[0,3,5,8].map(function(m){ var on=(m===0&&!q.timerOn)||(m>0&&q.timerOn&&q.timerMin===m); return '<button class="chip'+(on?" on":"")+'" data-act="qtimer" data-v="'+m+'" aria-pressed="'+on+'">'+(m===0?esc(t("timer_off")):'<span class="num">'+m+'</span> '+esc(t("minutes")))+'</button>'; }).join("")+'</div></div>'+
+  return h+'<p class="note">'+esc(t("samples_note"))+'</p>'+(lc?'<p class="muted">🔒 <span class="num" dir="ltr">'+lc+'</span> '+esc(t("locked_note"))+'</p>':'')+'<div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num" dir="ltr">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
+   '<div class="field"><label>'+esc(t("timer"))+'</label><div class="chips">'+[0,3,5,8].map(function(m){ var on=(m===0&&!q.timerOn)||(m>0&&q.timerOn&&q.timerMin===m); return '<button class="chip'+(on?" on":"")+'" data-act="qtimer" data-v="'+m+'" aria-pressed="'+on+'">'+(m===0?esc(t("timer_off")):'<span class="num" dir="ltr">'+m+'</span> '+esc(t("minutes")))+'</button>'; }).join("")+'</div></div>'+
    '<button class="btn gold" data-act="qstart" style="width:100%">'+esc(t("start_session"))+'</button></div>';
 }
 function startSession(ids, mode){
@@ -626,7 +626,7 @@ function vSession(){
   var s=ui.session, q=curQ();
   if(!q){ return finishSession(); }
   var ord=optOrder(q);
-  return '<div class="card"><div class="row"><span class="grow muted">'+esc(t("q_of"))+' <span class="num">'+(s.idx+1)+'</span> '+esc(t("of"))+' <span class="num">'+s.qs.length+'</span> · '+esc(secLabel(q.section))+(q.sample?' · <span class="badge" style="color:var(--gold)">'+esc(t("sample"))+'</span>':'')+'</span>'+
+  return '<div class="card"><div class="row"><span class="grow muted">'+esc(t("q_of"))+' <span class="num" dir="ltr">'+(s.idx+1)+'</span> '+esc(t("of"))+' <span class="num" dir="ltr">'+s.qs.length+'</span> · '+esc(secLabel(q.section))+(q.sample?' · <span class="badge" style="color:var(--gold)">'+esc(t("sample"))+'</span>':'')+'</span>'+
    (s.endsAt?'<span class="timer" aria-label="'+esc(t("time_left"))+'">⏱ <span class="num" id="qtime"></span></span>':'')+'</div>'+
    '<div class="bar" style="margin:8px 0"><i style="width:'+(s.idx/s.qs.length*100)+'%"></i></div>'+
    '<div class="qtext" dir="rtl">'+rich(q.text)+'</div><div class="opts" dir="rtl">'+ord.map(function(oi){ return '<button class="opt" data-act="qans" data-o="'+oi+'">'+rich(q.options[oi])+'</button>'; }).join("")+'</div>'+
@@ -671,7 +671,7 @@ function vBank(){
   var sec=ui.qsec;
   var list=visibleQs().filter(function(q){return sec==="all"||q.section===sec;});
   var h='<p class="note">'+esc(t("samples_note"))+'</p><div class="row" style="margin-bottom:10px"><div class="chips grow">'+["all","quant","verbal"].map(function(s){ var on=sec===s; return '<button class="chip'+(on?" on":"")+'" data-act="qbsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(s==="all"?t("all"):secLabel(s))+'</button>'; }).join("")+'</div><button class="btn gold" data-act="addQ">＋ '+esc(t("add_q"))+'</button></div>';
-  h+='<p class="muted">'+esc(t("q_count"))+': <span class="num">'+list.length+'</span></p>';
+  h+='<p class="muted">'+esc(t("q_count"))+': <span class="num" dir="ltr">'+list.length+'</span></p>';
   h+=list.map(function(q){
     return '<div class="qcard" data-id="'+q.id+'"><div class="row"><span class="badge c-'+(q.section==="quant"?"study":"appt")+'">'+esc(secLabel(q.section))+'</span>'+(q.sample?'<span class="badge" style="color:var(--gold)">'+esc(t("sample"))+'</span>':'')+'<span class="grow"></span><button class="mini" data-act="editQ" data-id="'+q.id+'" aria-label="'+esc(t("edit"))+'">✎</button><button class="mini" data-act="delQ" data-id="'+q.id+'" aria-label="'+esc(t("del"))+'">🗑</button></div>'+
       '<div dir="rtl" style="margin-top:6px"><b>'+rich(q.text)+'</b><div class="muted">'+q.options.map(function(o,i){ return (i===q.answer?'<span class="ok">✓ ':'<span>')+rich(o)+'</span>'; }).join(" · ")+'</div></div></div>';
@@ -690,10 +690,10 @@ function qStats(){
 }
 function vStats(){
   var st=qStats(), ss=S.qudrat.sessions;
-  var h='<div class="stats"><div class="stat"><b class="num">'+st.streak+'</b>'+esc(t("streak"))+' ('+esc(t("day_u"))+')</div><div class="stat"><b class="num">'+st.week+'</b>'+esc(t("week_correct"))+'</div><div class="stat"><b class="num">'+(st.best?st.best.c+'/'+st.best.t:'—')+'</b>'+esc(t("best"))+(st.best?' <span class="num">('+Math.round(st.best.p*100)+'%)</span>':'')+'</div><div class="stat"><b class="num">'+st.count+'</b>'+esc(t("sessions"))+'</div></div>';
+  var h='<div class="stats"><div class="stat"><b class="num">'+st.streak+'</b>'+esc(t("streak"))+' ('+esc(t("day_u"))+')</div><div class="stat"><b class="num">'+st.week+'</b>'+esc(t("week_correct"))+'</div><div class="stat"><b class="num">'+(st.best?st.best.c+'/'+st.best.t:'—')+'</b>'+esc(t("best"))+(st.best?' <span class="num" dir="ltr">('+Math.round(st.best.p*100)+'%)</span>':'')+'</div><div class="stat"><b class="num">'+st.count+'</b>'+esc(t("sessions"))+'</div></div>';
   h+='<div class="card" style="margin-top:14px"><h2>'+esc(t("last_sessions"))+'</h2>';
   if(!ss.length) h+='<p class="empty">'+esc(t("none_yet"))+'</p>';
-  else h+='<ul class="list">'+ss.slice(-10).reverse().map(function(s){ return '<li class="item"><span class="t">'+esc(fmtDate(s.date,{day:"numeric",month:"short"}))+' · '+esc(secLabel(s.section))+(s.mode==="wrong"?' · ↻':'')+'</span><span class="num">'+s.correct+'/'+s.total+'</span></li>'; }).join("")+'</ul>';
+  else h+='<ul class="list">'+ss.slice(-10).reverse().map(function(s){ return '<li class="item"><span class="t">'+esc(fmtDate(s.date,{day:"numeric",month:"short"}))+' · '+esc(secLabel(s.section))+(s.mode==="wrong"?' · ↻':'')+'</span><span class="num" dir="ltr">'+s.correct+'/'+s.total+'</span></li>'; }).join("")+'</ul>';
   var last=ss[ss.length-1];
   if(last && last.wrongIds && last.wrongIds.filter(function(id){return byId(id,S.qudrat.questions);}).length) h+='<button class="btn gold" data-act="qretryLast" style="margin-top:10px">'+esc(t("retry_wrong"))+'</button>';
   return h+'</div>';

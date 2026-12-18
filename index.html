@@ -183,6 +183,7 @@ ar:{
   saved:"تم الحفظ", deleted:"تم الحذف", moved:"تم النقل", exported:"تم تصدير الملف", cleared:"تم مسح البيانات", confirm_del:"حذف هذا العنصر؟",
   offline:"يعمل بدون إنترنت", required:"اكتب العنوان أولًا",
   export_how:"نزّل الملف، أو انسخ النص واحفظه في مكان آمن (ملاحظات الجوال مثلًا) إذا ما اشتغل التنزيل على جهازك.", download_file:"تنزيل ملف JSON", copy_text:"نسخ النص", copied:"تم النسخ", copy_manual:"حدّد النص وانسخه يدويًا", copy_instead:"التنزيل غير متاح هنا، استخدم نسخ النص",
+  locked_note:"سؤالًا مقفلًا، وينفتح 5 أسئلة جديدة في كل يوم تتدرّب فيه.", unlocked_new:"انفتحت {n} أسئلة جديدة في بنك الأسئلة!",
   import_how:"اختر ملف النسخة الاحتياطية، أو الصق نص JSON هنا.", choose_file:"اختيار ملف", import_pasted:"استيراد النص الملصق"
 },
 en:{
@@ -224,6 +225,7 @@ en:{
   saved:"Saved", deleted:"Deleted", moved:"Moved", exported:"File exported", cleared:"Data cleared", confirm_del:"Delete this item?",
   offline:"Works offline", required:"Type a title first",
   export_how:"Download the file, or copy the text and keep it somewhere safe (like your phone's notes) if downloading doesn't work on your device.", download_file:"Download JSON file", copy_text:"Copy text", copied:"Copied", copy_manual:"Select the text and copy it manually", copy_instead:"Download isn't available here, use Copy text",
+  locked_note:"questions locked. 5 new ones open on each day you practice.", unlocked_new:"{n} new questions just opened in the bank!",
   import_how:"Choose the backup file, or paste the JSON text here.", choose_file:"Choose file", import_pasted:"Import pasted text"
 }};
 var DAYS = {ar:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
@@ -291,7 +293,7 @@ function defaults(){
     goals:[],tasks:[],priorities:{},
     habits:{cfg:{water:{target:8,hidden:false},sleep:{target:8,hidden:false},move:{target:30,hidden:false}},log:{}},
     notes:[],
-    qudrat:{questions:samples(),samplesVer:2,sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
+    qudrat:{questions:samples(),samplesVer:2,unlocked:10,lastUnlock:"",sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
 }
 function merge(base, obj){
   if(!obj || typeof obj!=="object" || Array.isArray(obj)) return base;
@@ -592,7 +594,11 @@ function updateVoiceBtn(){ var b=document.getElementById("voiceBtn"), s=document
 
 /* ---------- qudrat ---------- */
 function secLabel(s){ return t(s==="quant"?"sec_quant":s==="verbal"?"sec_verbal":"sec_mixed"); }
-function pool(sec){ return S.qudrat.questions.filter(function(q){ return sec==="mixed"||q.section===sec; }); }
+var V2ORDER=(function(){ var o=[]; for(var i=6;i<=25;i++){ o.push("s-q"+i); o.push("s-v"+i); } return o; })();
+function isLocked(q){ if(q.v!==2) return false; var i=V2ORDER.indexOf(q.id); return i>=0 && i>=(S.qudrat.unlocked||0); }
+function visibleQs(){ return S.qudrat.questions.filter(function(q){ return !isLocked(q); }); }
+function lockedCount(){ return S.qudrat.questions.filter(isLocked).length; }
+function pool(sec){ return visibleQs().filter(function(q){ return sec==="mixed"||q.section===sec; }); }
 function vQudrat(){
   var h='<h1>'+esc(t("q_title"))+'</h1><div class="tabs">'+["practice","bank","stats"].map(function(k){ var on=ui.qtab===k; return '<button class="chip'+(on?" on":"")+'" data-act="qtab" data-v="'+k+'" aria-pressed="'+on+'">'+esc(t("q_"+k))+'</button>'; }).join("")+'</div>';
   if(ui.qtab==="bank") return h+vBank();
@@ -600,7 +606,8 @@ function vQudrat(){
   if(ui.session) return h+vSession();
   if(ui.result) return h+vResult();
   var q=S.qudrat;
-  return h+'<p class="note">'+esc(t("samples_note"))+'</p><div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
+  var lc=lockedCount();
+  return h+'<p class="note">'+esc(t("samples_note"))+'</p>'+(lc?'<p class="muted">🔒 <span class="num">'+lc+'</span> '+esc(t("locked_note"))+'</p>':'')+'<div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
    '<div class="field"><label>'+esc(t("timer"))+'</label><div class="chips">'+[0,3,5,8].map(function(m){ var on=(m===0&&!q.timerOn)||(m>0&&q.timerOn&&q.timerMin===m); return '<button class="chip'+(on?" on":"")+'" data-act="qtimer" data-v="'+m+'" aria-pressed="'+on+'">'+(m===0?esc(t("timer_off")):'<span class="num">'+m+'</span> '+esc(t("minutes")))+'</button>'; }).join("")+'</div></div>'+
    '<button class="btn gold" data-act="qstart" style="width:100%">'+esc(t("start_session"))+'</button></div>';
 }
@@ -630,13 +637,15 @@ function finishSession(){
   var correct=0, wrong=[], detail=[];
   s.qs.forEach(function(id){ var q=byId(id,S.qudrat.questions); if(!q) return; var a=s.answers[id]; var ok=a===q.answer; if(ok) correct++; else wrong.push(id); detail.push({id:id,ans:(a===undefined?null:a),ok:ok}); });
   var rec={id:uid(), date:today(), ts:Date.now(), total:detail.length, correct:correct, wrongIds:wrong, mode:s.mode, section:s.section};
+  var newly=0;
+  if(rec.total>0 && S.qudrat.lastUnlock!==today() && lockedCount()>0){ var before=lockedCount(); S.qudrat.unlocked=Math.min(V2ORDER.length,(S.qudrat.unlocked||0)+5); S.qudrat.lastUnlock=today(); newly=before-lockedCount(); }
   if(rec.total>0){ S.qudrat.sessions.push(rec); if(S.qudrat.sessions.length>500) S.qudrat.sessions=S.qudrat.sessions.slice(-500); save(); }
-  ui.result={rec:rec, detail:detail}; ui.session=null; stopTimer();
+  ui.result={rec:rec, detail:detail, newly:newly}; ui.session=null; stopTimer();
   return vResult();
 }
 function vResult(){
   var r=ui.result, rec=r.rec, pct=rec.total?Math.round(rec.correct/rec.total*100):0;
-  var h='<div class="card"><h2>'+esc(t("result"))+'</h2><div class="stats"><div class="stat"><b class="num">'+rec.correct+'/'+rec.total+'</b>'+esc(t("result"))+'</div><div class="stat"><b class="num">'+pct+'%</b>&nbsp;</div></div></div>';
+  var h=(r.newly?'<p class="note">🔓 '+esc(t("unlocked_new").replace("{n}",r.newly))+'</p>':'')+'<div class="card"><h2>'+esc(t("result"))+'</h2><div class="stats"><div class="stat"><b class="num">'+rec.correct+'/'+rec.total+'</b>'+esc(t("result"))+'</div><div class="stat"><b class="num">'+pct+'%</b>&nbsp;</div></div></div>';
   var wr=r.detail.filter(function(d){return !d.ok;});
   h+='<div class="card"><h2>'+esc(t("wrongs"))+'</h2>';
   if(!wr.length) h+='<p class="ok">'+esc(t("all_right"))+'</p>';
@@ -660,7 +669,7 @@ function tickTimer(){
 }
 function vBank(){
   var sec=ui.qsec;
-  var list=S.qudrat.questions.filter(function(q){return sec==="all"||q.section===sec;});
+  var list=visibleQs().filter(function(q){return sec==="all"||q.section===sec;});
   var h='<p class="note">'+esc(t("samples_note"))+'</p><div class="row" style="margin-bottom:10px"><div class="chips grow">'+["all","quant","verbal"].map(function(s){ var on=sec===s; return '<button class="chip'+(on?" on":"")+'" data-act="qbsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(s==="all"?t("all"):secLabel(s))+'</button>'; }).join("")+'</div><button class="btn gold" data-act="addQ">＋ '+esc(t("add_q"))+'</button></div>';
   h+='<p class="muted">'+esc(t("q_count"))+': <span class="num">'+list.length+'</span></p>';
   h+=list.map(function(q){

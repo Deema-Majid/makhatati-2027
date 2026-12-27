@@ -302,7 +302,17 @@ function samples(){ return [
  {"id": "s-v32", "sample": true, "v": 3, "section": "verbal", "text": "الخطأ السياقي — «أطفأ اللاعب الكرة في المرمى فسجّل هدفًا»", "options": ["أطفأ", "اللاعب", "المرمى", "هدفًا"], "answer": 0, "explain": "الصحيح «سدّد» أو «أدخل»، و«أطفأ» لا تناسب الكرة."},
  {"id": "s-v33", "sample": true, "v": 3, "section": "verbal", "text": "ما الكلمة المختلفة عن البقية؟", "options": ["الأحمر", "الأزرق", "الأخضر", "الكبير"], "answer": 3, "explain": "«الكبير» صفة حجم، والبقية ألوان."},
  {"id": "s-v34", "sample": true, "v": 3, "section": "verbal", "text": "ما مرادف كلمة «الحِلْم» (بكسر الحاء)؟", "options": ["الأناة", "النوم", "الخيال", "الغضب"], "answer": 0, "explain": "الحِلْم: الأناة وضبط النفس عند الغضب."},
- {"id": "s-v35", "sample": true, "v": 3, "section": "verbal", "text": "ما عكس كلمة «اليُسر»؟", "options": ["السهولة", "العُسر", "الغنى", "الفرح"], "answer": 1, "explain": "عكس اليُسر العُسر."}
+ {"id": "s-v35", "sample": true, "v": 3, "section": "verbal", "text": "ما عكس كلمة «اليُسر»؟", "options": ["السهولة", "العُسر", "الغنى", "الفرح"], "answer": 1, "explain": "عكس اليُسر العُسر."},
+ {"id": "s-q36", "sample": true, "v": 4, "section": "quant", "text": "كم يساوي [[18 ÷ 3 × 2 + 4]] ؟", "options": ["7", "16", "3", "12"], "answer": 1, "explain": "من اليسار: [[18 ÷ 3 = 6]] ثم [[6 × 2 = 12]] ثم [[12 + 4 = 16]]."},
+ {"id": "s-q37", "sample": true, "v": 4, "section": "quant", "text": "إذا كان [[2(س + 3) = 18]] فما قيمة س؟", "options": ["6", "9", "12", "7.5"], "answer": 0, "explain": "[[س + 3 = 9]] إذن [[س = 6]]."},
+ {"id": "s-q38", "sample": true, "v": 4, "section": "quant", "text": "مثلث قائم الزاوية، ضلعا القائمة 6 سم و 8 سم. كم طول الوتر؟", "options": ["10 سم", "14 سم", "12 سم", "48 سم"], "answer": 0, "explain": "فيثاغورس: [[6² + 8² = 100]] والجذر 10."},
+ {"id": "s-q39", "sample": true, "v": 4, "section": "quant", "text": "في صندوق 4 كرات حمراء و 6 زرقاء. ما احتمال سحب كرة حمراء؟", "options": ["2/5", "3/5", "4/6", "1/4"], "answer": 0, "explain": "[[4 ÷ 10 = 2/5]]."},
+ {"id": "s-q40", "sample": true, "v": 4, "section": "quant", "text": "قارن: القيمة الأولى 20% من 150 ، والقيمة الثانية 25% من 120", "options": ["القيمة الأولى أكبر", "القيمة الثانية أكبر", "القيمتان متساويتان", "المعطيات غير كافية"], "answer": 2, "explain": "[[150 × 0.2 = 30]] و[[120 × 0.25 = 30]]."},
+ {"id": "s-v36", "sample": true, "v": 4, "section": "verbal", "text": "تناظر لفظي — جناح : طائر", "options": ["زعنفة : سمكة", "عش : عصفور", "ريشة : قلم", "سماء : غيم"], "answer": 0, "explain": "الجناح أداة حركة الطائر، والزعنفة أداة حركة السمكة."},
+ {"id": "s-v37", "sample": true, "v": 4, "section": "verbal", "text": "تناظر لفظي — ليل : نهار", "options": ["شمس : قمر", "صيف : حر", "ظلام : نور", "نجم : سماء"], "answer": 2, "explain": "علاقة تضاد: الليل والنهار، والظلام والنور."},
+ {"id": "s-v38", "sample": true, "v": 4, "section": "verbal", "text": "أكمل: «القناعة كنزٌ لا …»", "options": ["يفنى", "يُشترى", "يُرى", "يُعرف"], "answer": 0, "explain": "المثل: القناعة كنز لا يفنى."},
+ {"id": "s-v39", "sample": true, "v": 4, "section": "verbal", "text": "الخطأ السياقي — «لأنها نامت مبكرًا استيقظت متعبة ونشيطة في الصباح»", "options": ["نامت", "مبكرًا", "متعبة", "الصباح"], "answer": 2, "explain": "النوم المبكر يناسبه «مرتاحة»، و«متعبة» تناقض «نشيطة»."},
+ {"id": "s-v40", "sample": true, "v": 4, "section": "verbal", "text": "ما الكلمة المختلفة عن البقية؟", "options": ["عطارد", "المريخ", "القمر", "زحل"], "answer": 2, "explain": "القمر تابع للأرض، والبقية كواكب."}
 ];}
 
 /* ---------- state ---------- */
@@ -313,7 +323,7 @@ function defaults(){
     goals:[],tasks:[],priorities:{},
     habits:{cfg:{water:{target:8,hidden:false},sleep:{target:8,hidden:false},move:{target:30,hidden:false}},log:{}},
     notes:[],
-    qudrat:{questions:samples(),samplesVer:3,unlocked:10,lastUnlock:"",sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
+    qudrat:{questions:samples(),samplesVer:4,unlocked:10,lastUnlock:"",sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
 }
 function merge(base, obj){
   if(!obj || typeof obj!=="object" || Array.isArray(obj)) return base;
@@ -333,11 +343,11 @@ function normalize(obj){
   if(obj && obj.habits && obj.habits.log && typeof obj.habits.log==="object") s.habits.log=obj.habits.log;
   s.tasks = s.tasks.filter(function(x){return x && typeof x.title==="string";});
   var ver = (obj && obj.qudrat && obj.qudrat.samplesVer) || 1;
-  if(obj && obj.qudrat && ver<3){
+  if(obj && obj.qudrat && ver<4){
     var have={}; s.qudrat.questions.forEach(function(q){ have[q.id]=1; });
     samples().forEach(function(q){ if(q.v>ver && !have[q.id]) s.qudrat.questions.push(q); });
   }
-  s.qudrat.samplesVer = 3;
+  s.qudrat.samplesVer = 4;
   s.qudrat.questions = s.qudrat.questions.filter(function(q){return q && typeof q.text==="string" && Array.isArray(q.options) && q.options.length===4;});
   return s;
 }
@@ -614,7 +624,7 @@ function updateVoiceBtn(){ var b=document.getElementById("voiceBtn"), s=document
 
 /* ---------- qudrat ---------- */
 function secLabel(s){ return t(s==="quant"?"sec_quant":s==="verbal"?"sec_verbal":"sec_mixed"); }
-var V2ORDER=(function(){ var o=[]; for(var i=6;i<=35;i++){ o.push("s-q"+i); o.push("s-v"+i); } return o; })();
+var V2ORDER=(function(){ var o=[]; for(var i=6;i<=40;i++){ o.push("s-q"+i); o.push("s-v"+i); } return o; })();
 function isLocked(q){ if(!(q.v>=2)) return false; var i=V2ORDER.indexOf(q.id); return i>=0 && i>=(S.qudrat.unlocked||0); }
 function visibleQs(){ return S.qudrat.questions.filter(function(q){ return !isLocked(q); }); }
 function lockedCount(){ return S.qudrat.questions.filter(isLocked).length; }

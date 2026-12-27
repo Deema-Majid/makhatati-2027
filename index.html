@@ -183,7 +183,7 @@ ar:{
   saved:"تم الحفظ", deleted:"تم الحذف", moved:"تم النقل", exported:"تم تصدير الملف", cleared:"تم مسح البيانات", confirm_del:"حذف هذا العنصر؟",
   offline:"يعمل بدون إنترنت", required:"اكتب العنوان أولًا",
   export_how:"نزّل الملف، أو انسخ النص واحفظه في مكان آمن (ملاحظات الجوال مثلًا) إذا ما اشتغل التنزيل على جهازك.", download_file:"تنزيل ملف JSON", copy_text:"نسخ النص", copied:"تم النسخ", copy_manual:"حدّد النص وانسخه يدويًا", copy_instead:"التنزيل غير متاح هنا، استخدم نسخ النص",
-  q_methods:"طرق الحل", hint:"تلميح", methods_intro:"طريقة مختصرة لكل نوع أسئلة. اضغطي «تدرّبي على هذا النوع» لجلسة من نفس النوع.", train_type:"تدرّبي على هذا النوع", weak_title:"نقاط ضعفي", weak_none:"تدرّبي جلسة أو جلستين وتظهر لك نسبتك في كل نوع.", weak_btn:"جلسة من أضعف نوع:", q_type:"نوع السؤال",
+  focus_sub:"تدريب القدرات بدون تشتيت", open_full:"فتح المخطط كامل", focus_link:"رابط «قدراتي» فقط", focus_link_note:"افتحيه وأضيفيه للشاشة الرئيسية من زر المشاركة ← «إضافة إلى الشاشة الرئيسية».", q_methods:"طرق الحل", hint:"تلميح", methods_intro:"طريقة مختصرة لكل نوع أسئلة. اضغطي «تدرّبي على هذا النوع» لجلسة من نفس النوع.", train_type:"تدرّبي على هذا النوع", weak_title:"نقاط ضعفي", weak_none:"تدرّبي جلسة أو جلستين وتظهر لك نسبتك في كل نوع.", weak_btn:"جلسة من أضعف نوع:", q_type:"نوع السؤال",
   locked_note:"سؤالًا مقفلًا، وينفتح 5 أسئلة جديدة في كل يوم تتدرّب فيه.", unlocked_new:"انفتحت {n} أسئلة جديدة في بنك الأسئلة!",
   import_how:"اختر ملف النسخة الاحتياطية، أو الصق نص JSON هنا.", choose_file:"اختيار ملف", import_pasted:"استيراد النص الملصق"
 },
@@ -226,7 +226,7 @@ en:{
   saved:"Saved", deleted:"Deleted", moved:"Moved", exported:"File exported", cleared:"Data cleared", confirm_del:"Delete this item?",
   offline:"Works offline", required:"Type a title first",
   export_how:"Download the file, or copy the text and keep it somewhere safe (like your phone's notes) if downloading doesn't work on your device.", download_file:"Download JSON file", copy_text:"Copy text", copied:"Copied", copy_manual:"Select the text and copy it manually", copy_instead:"Download isn't available here, use Copy text",
-  q_methods:"Methods", hint:"Hint", methods_intro:"A short method for each question type. Tap the button for a session of that type.", train_type:"Practise this type", weak_title:"My weak points", weak_none:"Do a session or two to see your score per question type.", weak_btn:"Session from my weakest type:", q_type:"Question type",
+  focus_sub:"Qudrat practice, no distractions", open_full:"Open the full planner", focus_link:"Qudrat-only link", focus_link_note:"Open it and add it to your Home Screen from Share → Add to Home Screen.", q_methods:"Methods", hint:"Hint", methods_intro:"A short method for each question type. Tap the button for a session of that type.", train_type:"Practise this type", weak_title:"My weak points", weak_none:"Do a session or two to see your score per question type.", weak_btn:"Session from my weakest type:", q_type:"Question type",
   locked_note:"questions locked. 5 new ones open on each day you practice.", unlocked_new:"{n} new questions just opened in the bank!",
   import_how:"Choose the backup file, or paste the JSON text here.", choose_file:"Choose file", import_pasted:"Import pasted text"
 }};
@@ -426,12 +426,12 @@ function applyShell(){
   document.documentElement.dir = L==="ar"?"rtl":"ltr";
   document.documentElement.setAttribute("data-theme", S.settings.theme);
   var meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content = S.settings.theme==="dark"?"#0c162b":"#f5f3ee";
-  document.title = L==="ar"?"مخططي ٢٠٢٧":"Makhatati 2027";
-  document.getElementById("brand").innerHTML = (L==="ar"?"مخططي ":"Makhatati ")+'<span class="num" dir="ltr">2027</span><small>'+esc(t("sub"))+' · '+esc(t("offline"))+'</small>';
+  document.title = ui.focus? (L==="ar"?"قدراتي":"Qudrat practice") : (L==="ar"?"مخططي ٢٠٢٧":"Makhatati 2027");
+  document.getElementById("brand").innerHTML = ui.focus? esc(t("q_title"))+'<small>'+esc(t("focus_sub"))+' · <a href="./" data-act="exitFocus">'+esc(t("open_full"))+'</a></small>' : (L==="ar"?"مخططي ":"Makhatati ")+'<span class="num" dir="ltr">2027</span><small>'+esc(t("sub"))+' · '+esc(t("offline"))+'</small>';
   var lb=document.getElementById("langBtn"); lb.textContent = L==="ar"?"EN":"ع"; lb.setAttribute("aria-label", L==="ar"?"Switch to English":"التبديل للعربية");
   var tb=document.getElementById("themeBtn"); tb.textContent = S.settings.theme==="dark"?"☀":"☾"; tb.setAttribute("aria-label", S.settings.theme==="dark"?t("theme_light"):t("theme_dark"));
   var html = PAGES.map(function(p){ return '<button class="navbtn'+(ui.page===p[0]?" on":"")+'" data-act="go" data-page="'+p[0]+'"'+(ui.page===p[0]?' aria-current="page"':'')+'><span class="ic" aria-hidden="true">'+p[1]+'</span><span>'+esc(t("nav_"+p[0]))+'</span></button>'; }).join("");
-  var show = S.settings.setupDone;
+  var show = S.settings.setupDone && !ui.focus;
   document.getElementById("sideNav").innerHTML = show?html:"";
   document.getElementById("bottomNav").innerHTML = show?html:"";
   document.getElementById("bottomNav").style.display = show?"":"none";
@@ -439,11 +439,14 @@ function applyShell(){
 function render(){
   applyShell();
   var v=document.getElementById("view"), h;
-  if(!S.settings.setupDone) h=vSetup();
+  if(ui.focus){ ui.page="qudrat"; h=vQudrat(); }
+  else if(!S.settings.setupDone) h=vSetup();
   else h = ({today:vToday,week:vWeek,goals:vGoals,habits:vHabits,notes:vNotes,qudrat:vQudrat,settings:vSettings}[ui.page]||vToday)();
   v.innerHTML = h;
   if(ui.page==="qudrat") tickTimer();
 }
+function checkFocus(){ ui.focus = /(^|[?&#])qudrat\b/.test((location.search||"")+(location.hash||"")); }
+window.addEventListener("hashchange", function(){ checkFocus(); render(); });
 
 /* ---------- setup ---------- */
 function vSetup(){
@@ -661,6 +664,7 @@ function vQudrat(){
   if(ui.result) return h+vResult();
   var q=S.qudrat;
   var lc=lockedCount();
+  if(!ui.focus) h+='<p class="muted">🎯 <a href="#qudrat">'+esc(t("focus_link"))+'</a> · '+esc(t("focus_link_note"))+'</p>';
   return h+'<p class="note">'+esc(t("samples_note"))+'</p>'+(lc?'<p class="muted">🔒 <span class="num" dir="ltr">'+lc+'</span> '+esc(t("locked_note"))+'</p>':'')+'<div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num" dir="ltr">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
    '<div class="field"><label>'+esc(t("q_count"))+'</label><div class="chips">'+[5,10,15,20].map(function(n){ var on=(q.count||5)===n; return '<button class="chip'+(on?" on":"")+'" data-act="qcount" data-v="'+n+'" aria-pressed="'+on+'"><span class="num" dir="ltr">'+n+'</span></button>'; }).join("")+'</div>'+(pool(q.section).length<(q.count||5)?'<p class="muted">'+esc(t("pool_small"))+'</p>':'')+'</div>'+
    '<div class="field"><label>'+esc(t("timer"))+'</label><div class="chips">'+[0,3,5,8].map(function(m){ var on=(m===0&&!q.timerOn)||(m>0&&q.timerOn&&q.timerMin===m); return '<button class="chip'+(on?" on":"")+'" data-act="qtimer" data-v="'+m+'" aria-pressed="'+on+'">'+(m===0?esc(t("timer_off")):'<span class="num" dir="ltr">'+m+'</span> '+esc(t("minutes")))+'</button>'; }).join("")+'</div></div>'+
@@ -837,6 +841,7 @@ document.addEventListener("click", function(e){
   if(e.target===document.getElementById("modal")) { closeModal(); return; }
   var a=el.getAttribute("data-act"), id=el.getAttribute("data-id"), v=el.getAttribute("data-v");
   switch(a){
+  case "exitFocus": e.preventDefault(); ui.focus=false; ui.page="today"; try{ history.replaceState(null,"",location.pathname); }catch(x){} render(); break;
   case "go": ui.page=el.getAttribute("data-page"); if(ui.page!=="qudrat") stopTimer(); if(ui.voice) stopVoice(); ui.assistant=null; render(); var m=document.getElementById("view"); try{m.focus({preventScroll:true}); window.scrollTo(0,0);}catch(x){} break;
   case "lang": if(!S.settings.setupDone) keepSetupFields(); S.settings.lang = S.settings.lang==="ar"?"en":"ar"; save(); render(); break;
   case "theme": S.settings.theme = S.settings.theme==="dark"?"light":"dark"; save(); render(); break;
@@ -1005,7 +1010,7 @@ function importText(txt){
 }
 
 /* ---------- start ---------- */
-load(); render();
+load(); checkFocus(); render();
 window.__makhatati = {state:function(){return S;}, importText:importText, key:KEY};
 })();
 </script>

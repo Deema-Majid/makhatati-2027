@@ -166,7 +166,7 @@ ar:{
   notes_title:"الملاحظات", note_ph:"اكتب ملاحظتك…", no_notes:"لا توجد ملاحظات بعد.", voice:"إدخال صوتي", voice_stop:"إيقاف الاستماع", voice_unsupported:"الإدخال الصوتي غير مدعوم في هذا المتصفح، والكتابة تعمل كالمعتاد.",
   voice_consent_title:"قبل تشغيل الإدخال الصوتي", voice_consent:"سيطلب المتصفح إذن استخدام الميكروفون. التطبيق لا يسجّل الصوت ولا يحفظه؛ يحفظ النص فقط بعد أن تضغط حفظ. انتبه: بعض المتصفحات (مثل Chrome) تحوّل الكلام إلى نص عبر خوادمها، لذلك قد يحتاج اتصالًا بالإنترنت ويخرج الصوت من جهازك إلى المتصفح المزوّد.", voice_ok:"موافق، شغّل الميكروفون", listening:"أستمع الآن…", voice_err:"تعذّر تشغيل الإدخال الصوتي",
   q_title:"قدراتي", q_practice:"تدريب", q_bank:"بنك الأسئلة", q_stats:"إحصاءات", section:"القسم", sec_quant:"كمي", sec_verbal:"لفظي", sec_mixed:"مختلط",
-  timer:"مؤقّت", timer_off:"بدون مؤقّت", minutes:"دقائق", start_session:"ابدأ جلسة (5 أسئلة)", new_q:"سؤال جديد", q_of:"سؤال", of:"من", time_left:"الوقت المتبقي",
+  timer:"مؤقّت", timer_off:"بدون مؤقّت", minutes:"دقائق", start_session:"ابدأ جلسة ({n})", n_q_few:"أسئلة", n_q_many:"سؤالًا", pool_small:"عدد الأسئلة المفتوحة في هذا القسم أقل من اختيارك، فالجلسة فيها كل المتاح.", new_q:"سؤال جديد", q_of:"سؤال", of:"من", time_left:"الوقت المتبقي",
   result:"نتيجتك", correct_ans:"الجواب الصحيح", your_ans:"جوابك", no_ans:"بلا إجابة", wrongs:"الأسئلة التي أخطأت فيها", all_right:"ممتاز! ما فيه ولا غلطة.",
   retry_wrong:"أعد جلسة بالغلطات فقط", new_session:"جلسة جديدة", back:"رجوع", end_session:"إنهاء الجلسة",
   samples_note:"الأسئلة التي عليها «مثال» أسئلة تجريبية للتجربة فقط، وليست أسئلة رسمية من اختبار القدرات.", sample:"مثال",
@@ -208,7 +208,7 @@ en:{
   notes_title:"Notes", note_ph:"Write a note…", no_notes:"No notes yet.", voice:"Voice input", voice_stop:"Stop listening", voice_unsupported:"Voice input isn't supported in this browser. Typing works as usual.",
   voice_consent_title:"Before turning on voice input", voice_consent:"Your browser will ask for microphone permission. The app does not record or store audio; it only keeps the text once you press Save. Note: some browsers (such as Chrome) turn speech into text on their own servers, so it may need internet and your voice leaves the device to the browser's provider.", voice_ok:"OK, turn on the microphone", listening:"Listening…", voice_err:"Voice input couldn't start",
   q_title:"Qudrat practice", q_practice:"Practice", q_bank:"Question bank", q_stats:"Stats", section:"Section", sec_quant:"Quantitative", sec_verbal:"Verbal", sec_mixed:"Mixed",
-  timer:"Timer", timer_off:"No timer", minutes:"min", start_session:"Start session (5 questions)", new_q:"New question", q_of:"Question", of:"of", time_left:"Time left",
+  timer:"Timer", timer_off:"No timer", minutes:"min", start_session:"Start session ({n})", n_q_few:"questions", n_q_many:"questions", pool_small:"This section has fewer open questions than you chose, so the session uses all of them.", new_q:"New question", q_of:"Question", of:"of", time_left:"Time left",
   result:"Your result", correct_ans:"Correct answer", your_ans:"Your answer", no_ans:"No answer", wrongs:"Questions you missed", all_right:"Great! No mistakes.",
   retry_wrong:"Retry my mistakes only", new_session:"New session", back:"Back", end_session:"End session",
   samples_note:"Questions marked \"Sample\" are practice examples only, not official Qudrat questions. They are written in Arabic.", sample:"Sample",
@@ -323,7 +323,7 @@ function defaults(){
     goals:[],tasks:[],priorities:{},
     habits:{cfg:{water:{target:8,hidden:false},sleep:{target:8,hidden:false},move:{target:30,hidden:false}},log:{}},
     notes:[],
-    qudrat:{questions:samples(),samplesVer:4,unlocked:10,lastUnlock:"",sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
+    qudrat:{questions:samples(),samplesVer:4,unlocked:10,lastUnlock:"",count:10,sessions:[],timerOn:false,timerMin:5,section:"mixed"}};
 }
 function merge(base, obj){
   if(!obj || typeof obj!=="object" || Array.isArray(obj)) return base;
@@ -638,13 +638,15 @@ function vQudrat(){
   var q=S.qudrat;
   var lc=lockedCount();
   return h+'<p class="note">'+esc(t("samples_note"))+'</p>'+(lc?'<p class="muted">🔒 <span class="num" dir="ltr">'+lc+'</span> '+esc(t("locked_note"))+'</p>':'')+'<div class="card"><div class="field"><label>'+esc(t("section"))+'</label><div class="chips">'+["quant","verbal","mixed"].map(function(s){ var on=q.section===s; return '<button class="chip'+(on?" on":"")+'" data-act="qsec" data-v="'+s+'" aria-pressed="'+on+'">'+esc(secLabel(s))+' <span class="num" dir="ltr">('+pool(s).length+')</span></button>'; }).join("")+'</div></div>'+
+   '<div class="field"><label>'+esc(t("q_count"))+'</label><div class="chips">'+[5,10,15,20].map(function(n){ var on=(q.count||5)===n; return '<button class="chip'+(on?" on":"")+'" data-act="qcount" data-v="'+n+'" aria-pressed="'+on+'"><span class="num" dir="ltr">'+n+'</span></button>'; }).join("")+'</div>'+(pool(q.section).length<(q.count||5)?'<p class="muted">'+esc(t("pool_small"))+'</p>':'')+'</div>'+
    '<div class="field"><label>'+esc(t("timer"))+'</label><div class="chips">'+[0,3,5,8].map(function(m){ var on=(m===0&&!q.timerOn)||(m>0&&q.timerOn&&q.timerMin===m); return '<button class="chip'+(on?" on":"")+'" data-act="qtimer" data-v="'+m+'" aria-pressed="'+on+'">'+(m===0?esc(t("timer_off")):'<span class="num" dir="ltr">'+m+'</span> '+esc(t("minutes")))+'</button>'; }).join("")+'</div></div>'+
-   '<button class="btn gold" data-act="qstart" style="width:100%">'+esc(t("start_session"))+'</button></div>';
+   '<button class="btn gold" data-act="qstart" style="width:100%">'+startLabel()+'</button></div>';
 }
+function startLabel(){ var n=Math.min(S.qudrat.count||5, pool(S.qudrat.section).length)||(S.qudrat.count||5); return esc(t("start_session")).replace("{n}", '<span class="num" dir="ltr">'+n+'</span> '+esc(n>10?t("n_q_many"):t("n_q_few"))); }
 function startSession(ids, mode){
   var sec=S.qudrat.section, qs;
   if(ids){ qs=ids.filter(function(id){return byId(id,S.qudrat.questions);}); }
-  else { var p=pool(sec); if(p.length<1){ toast(t("not_enough")); return; } qs=shuffle(p).slice(0,5).map(function(q){return q.id;}); }
+  else { var p=pool(sec); if(p.length<1){ toast(t("not_enough")); return; } qs=shuffle(p).slice(0,S.qudrat.count||5).map(function(q){return q.id;}); }
   if(!qs.length){ toast(t("not_enough")); return; }
   ui.result=null;
   ui.session={qs:qs, idx:0, answers:{}, order:{}, mode:mode||"normal", section: ids?"mixed":sec, endsAt: S.qudrat.timerOn? Date.now()+S.qudrat.timerMin*60000 : null};
@@ -817,6 +819,7 @@ document.addEventListener("click", function(e){
   case "delNote": confirmBox(t("confirm_del"), t("del"), function(){ S.notes=S.notes.filter(function(x){return x.id!==id;}); save(); toast(t("deleted")); render(); }, true); break;
   case "qtab": ui.qtab=v; if(v!=="practice") stopTimer(); render(); break;
   case "qsec": S.qudrat.section=v; save(); render(); break;
+  case "qcount": S.qudrat.count=+v; save(); render(); break;
   case "qtimer": var mm=+v; S.qudrat.timerOn=mm>0; if(mm>0) S.qudrat.timerMin=mm; save(); render(); break;
   case "qstart": startSession(null,"normal"); break;
   case "qans": var s=ui.session; if(!s) break; var q=curQ(); s.answers[q.id]=+el.getAttribute("data-o"); s.idx++; if(s.idx>=s.qs.length){ finishSession(); } render(); break;

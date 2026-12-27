@@ -187,7 +187,7 @@ ar:{
   focus_sub:"تدريب القدرات بدون تشتيت", open_full:"فتح المخطط كامل", focus_link:"رابط «قدراتي» فقط", focus_link_note:"افتحيه وأضيفيه للشاشة الرئيسية من زر المشاركة ← «إضافة إلى الشاشة الرئيسية».", q_methods:"طرق الحل", hint:"تلميح", methods_intro:"طريقة مختصرة لكل نوع أسئلة. اضغطي «تدرّبي على هذا النوع» لجلسة من نفس النوع.", train_type:"تدرّبي على هذا النوع", weak_title:"نقاط ضعفي", weak_none:"تدرّبي جلسة أو جلستين وتظهر لك نسبتك في كل نوع.", weak_btn:"جلسة من أضعف نوع:", q_type:"نوع السؤال",
   locked_note:"سؤالًا مقفلًا، وينفتح 5 أسئلة جديدة في كل يوم تتدرّب فيه.", unlocked_new:"انفتحت {n} أسئلة جديدة في بنك الأسئلة!",
   import_how:"اختر ملف النسخة الاحتياطية أو ملف أسئلة، أو الصق نص JSON هنا. ملف الأسئلة يُضاف لبنكك ولا يمسح شيئًا.", choose_file:"اختيار ملف", import_pasted:"استيراد النص الملصق",
-  level:"المستوى", lvl_easy:"سهل", lvl_mid:"متوسط", lvl_hard:"صعب", star_only:"المهمة فقط", star:"مهم", import_qs:"استيراد أسئلة",
+  import_any:"استيراد ملف", level:"المستوى", lvl_easy:"سهل", lvl_mid:"متوسط", lvl_hard:"صعب", star_only:"المهمة فقط", star:"مهم", import_qs:"استيراد أسئلة",
   import_qs_q:"أضيف {n} سؤالًا لبنك أسئلتك؟ ما راح ينمسح شيء.", import_qs_done:"انضاف {n} سؤالًا لبنك الأسئلة", import_qs_dup:"هذه الأسئلة موجودة في بنكك من قبل."
 },
 en:{
@@ -232,7 +232,7 @@ en:{
   focus_sub:"Qudrat practice, no distractions", open_full:"Open the full planner", focus_link:"Qudrat-only link", focus_link_note:"Open it and add it to your Home Screen from Share → Add to Home Screen.", q_methods:"Methods", hint:"Hint", methods_intro:"A short method for each question type. Tap the button for a session of that type.", train_type:"Practise this type", weak_title:"My weak points", weak_none:"Do a session or two to see your score per question type.", weak_btn:"Session from my weakest type:", q_type:"Question type",
   locked_note:"questions locked. 5 new ones open on each day you practice.", unlocked_new:"{n} new questions just opened in the bank!",
   import_how:"Choose a backup or a questions file, or paste the JSON text here. A questions file is added to your bank and erases nothing.", choose_file:"Choose file", import_pasted:"Import pasted text",
-  level:"Level", lvl_easy:"Easy", lvl_mid:"Medium", lvl_hard:"Hard", star_only:"Starred only", star:"Star", import_qs:"Import questions",
+  import_any:"Import a file", level:"Level", lvl_easy:"Easy", lvl_mid:"Medium", lvl_hard:"Hard", star_only:"Starred only", star:"Star", import_qs:"Import questions",
   import_qs_q:"Add {n} questions to your bank? Nothing will be erased.", import_qs_done:"{n} questions added to the bank", import_qs_dup:"These questions are already in your bank."
 }};
 var DAYS = {ar:["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"], en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
@@ -1023,7 +1023,7 @@ function copyBackup(){
   try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(function(){toast(t("copied"));}, fallback); } else fallback(); }catch(e){ fallback(); }
 }
 function importDialog(){
-  openModal('<h2>'+esc(t("import"))+'</h2><p class="muted">'+esc(t("import_how"))+'</p><button class="btn gold" data-act="pickFile" style="margin-bottom:10px">📄 '+esc(t("choose_file"))+'</button><textarea id="importText" dir="ltr" placeholder="{ … }" style="min-height:120px;font-size:.75rem" aria-label="JSON"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="importPasted">'+esc(t("import_pasted"))+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button></div>');
+  openModal('<h2>'+esc(t("import_any"))+'</h2><p class="muted">'+esc(t("import_how"))+'</p><button class="btn gold" data-act="pickFile" style="margin-bottom:10px">📄 '+esc(t("choose_file"))+'</button><textarea id="importText" dir="ltr" placeholder="{ … }" style="min-height:120px;font-size:.75rem" aria-label="JSON"></textarea><div class="row" style="margin-top:8px"><button class="btn" data-act="importPasted">'+esc(t("import_pasted"))+'</button><button class="btn ghost" data-act="closeModal">'+esc(t("cancel"))+'</button></div>');
 }
 document.getElementById("importFile").addEventListener("change", function(){
   var file=this.files&&this.files[0]; this.value=""; if(!file) return;
